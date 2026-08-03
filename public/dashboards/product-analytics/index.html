@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="The full product analytics evidence, metric definitions, revenue reconciliation, and experiment planning behind Jose Chavez's public GA4 ecommerce project."
+    />
+    <meta property="og:title" content="Product Analytics: Full Analysis | Jose Chavez" />
+    <meta
+      property="og:description"
+      content="The complete GA4 ecommerce analysis, including the ordered funnel, retention, revenue reconciliation, SQL method, and experiment assumptions."
+    />
+    <meta property="og:url" content="https://product-analytics-ga4.vercel.app/full-analysis" />
+    <link rel="canonical" href="https://product-analytics-ga4.vercel.app/full-analysis" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <title>Product Analytics: Full Analysis | Jose Chavez</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the full analysis</a>
+
+    <header class="site-header">
+      <a
+        class="wordmark"
+        href="https://website-react-fbd.vercel.app/#/data-science/product-analytics"
+      >
+        Jose Chavez · Data Science Portfolio
+      </a>
+      <nav aria-label="Portfolio and project links">
+        <a href="https://website-react-fbd.vercel.app/#/data-science/product-analytics">
+          Back to project overview
+        </a>
+        <a href="https://github.com/FollowingJCABIC/product-analytics-ga4">
+          Code and documentation
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="page-title">
+        <p class="eyebrow">Product analytics · Full analysis</p>
+        <h1 id="page-title">Checkout was not the bottleneck. Product discovery was.</h1>
+        <p class="lede">
+          I used public ecommerce event data to decide where a product team should
+          investigate first. The largest observed drop-off in the strict purchase path
+          happened before product view, while more than half of sessions that completed
+          the earlier stages and reached checkout went on to purchase.
+        </p>
+        <p class="run-state">
+          I used BigQuery SQL to reconstruct and check 4,295,584 events, then Python
+          to verify the findings and estimate experiment duration. The source is a
+          short, historical, obfuscated sample, so the results guide investigation and
+          planning rather than describe a current store.
+        </p>
+        <div class="source-line" aria-label="Source summary">
+          <span>Public GA4 ecommerce sample</span>
+          <span>November 2020 through January 2021</span>
+          <span>Obfuscated, descriptive data</span>
+        </div>
+      </section>
+
+      <nav class="analysis-section-nav" aria-label="Full analysis sections">
+        <a href="#findings">What I found</a>
+        <a href="#funnel-detail">Ordered funnel</a>
+        <a href="#decision">Decision</a>
+        <a href="#method">Method</a>
+        <a href="#limits">Limits</a>
+      </nav>
+
+      <section class="project-summary" id="findings" aria-labelledby="summary-title">
+        <div class="summary-inner">
+          <p class="eyebrow">Main conclusions</p>
+          <h2 id="summary-title">The answer, the decision, and the limits</h2>
+          <p class="summary-lead">
+            I reconstructed 360,129 sessions from public GA4 events recorded between
+            November 2020 and January 2021. A session entered the strict funnel only
+            when it had both a pseudonymous user ID and a recorded session ID.
+          </p>
+
+          <div class="executive-grid">
+            <article>
+              <p class="eyebrow">Journey</p>
+              <h3>The largest observed drop-off came before product view.</h3>
+              <p>
+                <strong>77,020 of 360,129 eligible sessions (21.4%)</strong> reached a
+                product view. Later in the strict path, <strong>2,834 of 5,416 checkout
+                sessions (52.3%)</strong> reached purchase.
+              </p>
+              <p class="finding-limit">
+                Some sessions may have had other intentions. An absent event does not
+                prove that the product experience failed.
+              </p>
+            </article>
+            <article>
+              <p class="eyebrow">Return behavior</p>
+              <h3>Returning sessions looked different, but were a selected group.</h3>
+              <p>
+                Purchase events appeared in <strong>0.68% of first sessions</strong>,
+                <strong> 1.90% of second sessions</strong>, and
+                <strong> 3.23% of third sessions</strong>.
+              </p>
+              <p class="finding-limit">
+                Returning visitors may have stronger intent. Another visit cannot be
+                credited with causing a purchase.
+              </p>
+            </article>
+            <article>
+              <p class="eyebrow">Revenue</p>
+              <h3>Transaction revenue supported bounded aggregate reporting.</h3>
+              <p>
+                <strong>4,452 unique transaction IDs</strong> reconciled to
+                <strong> $307,707</strong>, or $69.12 per transaction. Product-level
+                purchase paths remained too incomplete for merchandising advice.
+              </p>
+              <p class="finding-limit">
+                These totals describe this obfuscated sample, not current store revenue
+                or profit.
+              </p>
+            </article>
+            <article>
+              <p class="eyebrow">Experiment planning</p>
+              <h3>The generic checkout test was too slow.</h3>
+              <p>
+                Moving the desktop baseline from 51.5% to about 56.6% would require
+                <strong> 2,938 eligible sessions and about 87 days</strong> at observed
+                traffic.
+              </p>
+              <p class="finding-limit">
+                No checkout change was designed, no experiment was run, and no lift was
+                observed.
+              </p>
+            </article>
+          </div>
+
+          <div class="summary-conclusion">
+            <h3>Why 2,834 purchasing sessions and 4,452 transactions both appear</h3>
+            <p>
+              They count different things. The funnel counts sessions that showed product
+              view, cart, checkout, and purchase in order. The transaction table counts unique
+              transaction IDs even when an earlier funnel event was absent or out of
+              order, and one session can contain more than one transaction. The 4,452
+              transactions occurred across 4,034 sessions; 235 sessions contained
+              multiple transactions, and 1,632 transactions appeared in sessions without
+              the complete strict path.
+            </p>
+          </div>
+
+          <section class="population-map" aria-labelledby="population-map-title">
+            <div>
+              <p class="eyebrow">Denominators</p>
+              <h3 id="population-map-title">Who or what entered each analysis</h3>
+            </div>
+            <dl>
+              <div><dt>Strict funnel</dt><dd><strong>360,129 sessions</strong><span>Both IDs present; stages required in order.</span></dd></div>
+              <div><dt>Week-one retention</dt><dd><strong>250,712 IDs</strong><span>Observed early enough for a complete follow-up week.</span></dd></div>
+              <div><dt>Revenue</dt><dd><strong>4,452 transactions</strong><span>Unique nonempty transaction IDs.</span></dd></div>
+              <div><dt>Experiment planning</dt><dd><strong>3,109 desktop checkouts</strong><span>Strict checkout sessions used only for sizing.</span></dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
+
+      <section class="story-section" id="funnel-detail" aria-labelledby="funnel-title">
+        <div class="section-number">01</div>
+        <div class="section-copy">
+          <p class="eyebrow">The journey</p>
+          <h2 id="funnel-title">
+            The largest observed drop-off in the strict path occurs before product view.
+          </h2>
+          <p>
+            A reconstructed session combines a pseudonymous user ID with GA4's session
+            ID. I counted it as eligible only when both were present. The strict path
+            then required the <code>view_item</code>, <code>add_to_cart</code>,
+            <code>begin_checkout</code>, and <code>purchase</code> events to appear in
+            that order in the same session.
+          </p>
+          <p>
+            Of 360,129 eligible sessions, 77,020 (21.4%) reached product view. Of those
+            77,020 sessions, 15,167 (19.7%) reached cart. Of those 15,167, 5,416
+            (35.7%) reached checkout. Finally, 2,834 of those 5,416 checkout sessions
+            (52.3%) reached purchase. The resulting 0.79% end-to-end rate is
+            intentionally conservative.
+          </p>
+          <p>
+            This does not prove that the storefront caused a lost opportunity. Some
+            sessions may have had other intentions, and an absent event may reflect
+            instrumentation as well as behavior. It does move the first product question
+            upstream: which landing experiences help a visitor reach a relevant product?
+          </p>
+
+          <figure class="evidence-figure">
+            <img
+              src="./assets/ordered-session-funnel.png"
+              alt="Horizontal bar chart showing 360,129 eligible sessions, 77,020 product-view sessions, 15,167 cart sessions, 5,416 checkout sessions, and 2,834 purchasing sessions."
+            />
+            <figcaption>
+              Strict ordered sessions. Later stages count only after all preceding stages.
+            </figcaption>
+          </figure>
+
+          <dl class="signal-row" aria-label="Stage conversion summary">
+            <div>
+              <dt>Reached a product</dt>
+              <dd>77,020 / 360,129 · 21.4%</dd>
+            </div>
+            <div>
+              <dt>Added after viewing</dt>
+              <dd>15,167 / 77,020 · 19.7%</dd>
+            </div>
+            <div>
+              <dt>Reached checkout after cart</dt>
+              <dd>5,416 / 15,167 · 35.7%</dd>
+            </div>
+            <div>
+              <dt>Purchased after checkout</dt>
+              <dd>2,834 / 5,416 · 52.3%</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="contrast-band" aria-labelledby="return-title">
+        <div class="contrast-inner">
+          <p class="eyebrow">Return behavior</p>
+          <h2 id="return-title">Repeat sessions are uncommon, but purchase activity rises sharply.</h2>
+          <p>
+            A pseudonymous user is a browser or app identifier, not a verified person.
+            "First observed" means that ID's first activity inside this three-month
+            sample, not true acquisition. Of 250,712 IDs observed early enough to have a
+            full week of follow-up, 10,746 returned in week one, a weighted rate of 4.29%.
+            Later cohorts without a full follow-up week were excluded rather than counted
+            as nonreturners.
+          </p>
+          <p>
+            Using GA4's recorded session number, purchase events appeared in 1,780 of
+            261,238 first sessions (0.68%), 885 of 46,606 second sessions (1.90%), and
+            598 of 18,505 third sessions (3.23%).
+          </p>
+          <p class="interpretation">
+            Returning visitors may arrive with stronger intent. The pattern supports studying
+            return journeys, but it does not mean that manufacturing another visit would
+            cause a purchase.
+          </p>
+        </div>
+      </section>
+
+      <section class="story-section" aria-labelledby="revenue-title">
+        <div class="section-number">02</div>
+        <div class="section-copy">
+          <p class="eyebrow">Revenue</p>
+          <h2 id="revenue-title">
+            Transaction revenue supports aggregate reporting within this sample.
+          </h2>
+          <p>
+            After deduplicating transaction IDs, the transaction table retains 4,452 orders and
+            $307,707 in selected revenue, or $69.12 per observed transaction. The median
+            absolute difference between event and item revenue is $0.00; the mean absolute
+            difference is $0.21.
+          </p>
+          <p>
+            A transaction is one unique nonempty transaction ID. This count is larger
+            than the strict funnel's 2,834 purchasing sessions because purchases remain
+            in the transaction table when an earlier funnel event is missing or out of order,
+            and one session can contain more than one transaction.
+          </p>
+          <p>
+            Product-level purchase comparisons remain less trustworthy. The obfuscated
+            sample does not support a clean purchase path for the most-viewed item identities,
+            so the project does not turn those rows into merchandising advice.
+          </p>
+        </div>
+      </section>
+
+      <section class="decision-band" id="decision" aria-labelledby="decision-title">
+        <div class="decision-inner">
+          <p class="eyebrow">Experiment decision</p>
+          <h2 id="decision-title">Do not launch the checkout test as currently scoped.</h2>
+          <p>
+            Desktop supplies the strongest planning baseline: 3,109 checkout sessions and
+            51.5% observed checkout-to-purchase completion. A 10% relative lift would
+            move that rate to about 56.6%, an increase of about 5.1 percentage points.
+            Detecting that difference would require 2,938 eligible sessions, about
+            87 days at the observed 33.8 desktop checkout sessions per day.
+          </p>
+          <p>
+            This is a generic feasibility calculation. No checkout change was designed,
+            no experiment was run, and no lift was observed. The calculation assumes a
+            two-sided test, 5% significance level, 80% power, equal assignment, full
+            capture, and one eligible strict desktop checkout session as the unit.
+          </p>
+          <p>
+            Eighty-seven days is nearly the full 92-day source window and is too slow for
+            the routine iteration imagined here. Even a 15% relative lift would take
+            about 39 days. The practical next move is to define a higher-volume,
+            product-controlled discovery intervention or accept that only a larger
+            checkout effect can be measured in a useful window.
+          </p>
+
+          <figure class="evidence-figure decision-figure">
+            <img
+              src="./assets/experiment-mde-sensitivity.png"
+              alt="Line chart showing that smaller detectable checkout effects require substantially larger experiment samples."
+            />
+            <figcaption>
+              Two-sided proportion test sensitivity at the observed desktop baseline.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="story-section" id="method" aria-labelledby="method-title">
+        <div class="section-number">03</div>
+        <div class="section-copy">
+          <p class="eyebrow">How it was built</p>
+          <h2 id="method-title">The analysis keeps events, sessions, products, and orders separate.</h2>
+          <p>
+            BigQuery converts the nested export into governed event, session, item, and
+            transaction tables. The largest event layers remain views so the project fits
+            the free sandbox; compact funnels, cohorts, orders, and KPI outputs are
+            materialized for reliable reuse.
+          </p>
+
+          <aside class="analysis-choice" aria-labelledby="no-predictive-model-title">
+            <h3 id="no-predictive-model-title">Why I did not use predictive machine learning</h3>
+            <p>
+              The decision was where to investigate and whether a proposed experiment
+              could finish in useful time. BigQuery SQL established the journey and
+              reconciled the counts; Python checked uncertainty and calculated the
+              required experiment size. A predictive model would not make those answers
+              more reliable.
+            </p>
+            <p>
+              Event, session, transaction, funnel, cohort, and reporting tables organize
+              the records. They are data structures, not predictive models. This work
+              does not predict an individual visitor, prove that a page caused a
+              purchase, or describe a current store.
+            </p>
+          </aside>
+
+          <ol class="method-list">
+            <li><strong>Define.</strong> Every metric states its denominator and exclusions.</li>
+            <li><strong>Reconcile.</strong> Event, session, order, and revenue totals must agree.</li>
+            <li><strong>Decide.</strong> Experiment duration is calculated before recommending a test.</li>
+          </ol>
+
+          <figure class="evidence-figure code-figure">
+            <img
+              src="./assets/sql-model-preview.png"
+              alt="Ordered session funnel SQL requiring checkout and purchase events to occur after their preceding stage."
+            />
+            <figcaption>A real excerpt from the ordered session funnel query.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="limits-band" id="limits" aria-labelledby="limits-title">
+        <div class="limits-inner">
+          <p class="eyebrow">Limits of the public sample</p>
+          <h2 id="limits-title">What this sample can and cannot tell us</h2>
+          <p>
+            This is a bounded, obfuscated public sample from 2020–2021. Pseudonymous IDs
+            are not verified people; first observed activity is not true acquisition; and
+            descriptive segment differences are not causal effects.
+          </p>
+          <div class="actions">
+            <a
+              class="primary-action"
+              href="https://github.com/FollowingJCABIC/product-analytics-ga4"
+            >
+              View code and documentation
+            </a>
+            <a
+              href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset"
+            >
+              Read the source documentation
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Product Analytics: Funnel, Retention, and Revenue Intelligence</p>
+      <div>
+        <p>Built with BigQuery SQL and Python. The code and documentation contain the queries, checks, and saved results.</p>
+        <nav class="footer-contact-links" aria-label="Contact Jose Chavez">
+          <a href="https://www.linkedin.com/in/jose-chavez-79841a1b4/">LinkedIn</a>
+          <a href="https://github.com/FollowingJCABIC">GitHub</a>
+          <a href="mailto:jose.gj.chavez@gmail.com">Email</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

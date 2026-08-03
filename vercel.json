@@ -1,0 +1,69 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/dashboards/learning-analytics",
+      "destination": "/dashboards/learning-analytics/full-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/dashboards/learning-analytics/",
+      "destination": "/dashboards/learning-analytics/full-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/dashboards/learning-analytics/index.html",
+      "destination": "/dashboards/learning-analytics/full-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/dashboards/product-analytics",
+      "destination": "https://product-analytics-ga4.vercel.app/full-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/dashboards/product-analytics/",
+      "destination": "https://product-analytics-ga4.vercel.app/full-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/dashboards/product-analytics/index.html",
+      "destination": "https://product-analytics-ga4.vercel.app/full-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/dashboards/mental-health-treatment-analytics",
+      "destination": "https://mental-health-treatment-analytics.vercel.app/full-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/dashboards/mental-health-treatment-analytics/",
+      "destination": "https://mental-health-treatment-analytics.vercel.app/full-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/dashboards/mental-health-treatment-analytics/index.html",
+      "destination": "https://mental-health-treatment-analytics.vercel.app/full-analysis",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/dashboards/learning-analytics/full-analysis",
+      "destination": "/dashboards/learning-analytics/index.html"
+    },
+    { "source": "/data-science", "destination": "/index.html" },
+    { "source": "/data-science/:path*", "destination": "/index.html" },
+    { "source": "/personal-projects", "destination": "/index.html" },
+    { "source": "/personal-projects/:path*", "destination": "/index.html" },
+    { "source": "/teaching", "destination": "/index.html" },
+    { "source": "/mathematics", "destination": "/index.html" },
+    { "source": "/tutoring", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/data", "destination": "/index.html" },
+    { "source": "/math", "destination": "/index.html" },
+    { "source": "/articles", "destination": "/index.html" },
+    { "source": "/articles/:slug", "destination": "/index.html" }
+  ]
+}

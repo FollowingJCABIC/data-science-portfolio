@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="The full MEPS analysis of psychological distress, recorded mental-health care, access, functioning, survey methodology, and prediction limits."
+    />
+    <meta
+      property="og:title"
+      content="Mental Health Treatment Analytics: Full Analysis | Jose Chavez"
+    />
+    <meta
+      property="og:description"
+      content="The complete longitudinal MEPS analysis, including population definitions, survey estimates, treatment records, functioning, and model evaluation."
+    />
+    <meta
+      property="og:url"
+      content="https://mental-health-treatment-analytics.vercel.app/full-analysis"
+    />
+    <link
+      rel="canonical"
+      href="https://mental-health-treatment-analytics.vercel.app/full-analysis"
+    />
+    <title>Mental Health Treatment Analytics: Full Analysis | Jose Chavez</title>
+    <link rel="stylesheet" href="styles.css?v=20260727-3" />
+    <script src="app.js?v=20260727-2" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#project-summary">Skip to findings</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a
+          class="wordmark"
+          href="https://website-react-fbd.vercel.app/#/data-science/mental-health-treatment-analytics"
+        >
+          Jose Chavez · Data Science Portfolio
+        </a>
+        <div class="header-links">
+          <a href="https://website-react-fbd.vercel.app/#/data-science/mental-health-treatment-analytics">
+            Back to project overview
+          </a>
+          <a href="https://github.com/FollowingJCABIC/mental-health-treatment-analytics">
+            Code and documentation
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-intro" id="project-intro" aria-labelledby="project-title">
+      <div class="content">
+        <p class="eyebrow">Mental Health Treatment Analytics · Full analysis</p>
+        <h1 id="project-title">
+          Distress often persisted, even though the average barely changed.
+        </h1>
+        <p class="lead">
+          I followed U.S. adults in MEPS Panel 27 across 2022 and 2023, comparing
+          distress screening scores with class-identified psychiatric prescription
+          fills and mental-health-linked office visits recorded in the public files.
+          The average K6 score barely changed, but many adults remained distressed or
+          crossed the project threshold, and persistent distress aligned with more
+          later activity limitation. These are observed patterns, not treatment effects.
+        </p>
+        <p class="overview-path">
+          Using public MEPS Panel 27 data, I connected repeated
+          psychological-distress screening scores with prescription fills,
+          mental-health-related office visits, insurance and access measures, daily
+          functioning, healthcare use, and spending across 2022 and 2023. The
+          analysis moves from distress persistence, to recorded care and continuation,
+          to access barriers and later outcomes. The panel contains 8,292
+          participants, but each result uses the eligible adult subset for that
+          question. I used PostgreSQL and SQL to connect and summarize the records,
+          then Python and the survey design to calculate estimates and confidence
+          intervals intended to describe U.S. adults.
+        </p>
+      </div>
+    </section>
+
+    <section
+      class="project-summary"
+      id="project-summary"
+      aria-labelledby="project-summary-title"
+    >
+      <div class="content">
+        <p class="eyebrow">Main conclusions</p>
+        <h2 id="project-summary-title">What this project found</h2>
+        <p class="summary-lead">
+          This project followed adults in a national U.S. healthcare survey across
+          2022 and 2023 to examine whether elevated psychological distress persisted,
+          what mental-health-related care appeared in their records, and how persistent
+          distress aligned with later daily functioning.
+        </p>
+
+        <div class="summary-copy">
+          <p>
+            The Kessler Psychological Distress Scale, or K6, is a six-question
+            screening measure with scores ranging from 0 to 24. Higher scores indicate
+            greater psychological distress. For this analysis, a score of 5 or higher
+            was treated as elevated distress. This threshold was used to study
+            population patterns; it is not a psychiatric diagnosis.
+          </p>
+          <p>
+            Among the <strong>3,077 adults with valid K6 measurements at both time
+            points</strong>, an estimated <strong>25.5%</strong> began with elevated
+            psychological distress. Among the <strong>748 adults who began above that
+            threshold</strong>, <strong>65.4%</strong> remained above it at follow-up.
+            In other words, elevated distress was not only common; for nearly two out
+            of three adults who began above the threshold, it persisted.
+          </p>
+          <p>
+            Persistent elevated distress was also associated with greater difficulty
+            in daily life. Among the <strong>466 adults with persistent elevated
+            distress and a valid follow-up response</strong>, <strong>22.7%</strong>
+            reported an activity limitation. Among the <strong>281 adults whose K6
+            score fell below the threshold and who had a valid follow-up
+            response</strong>, <strong>10.4%</strong> reported an activity limitation.
+            This is an observational comparison, so it does not establish that
+            persistent distress caused the limitation.
+          </p>
+          <p>
+            The healthcare records captured only part of the care surrounding this
+            distress. Among the <strong>748 adults with elevated baseline K6</strong>,
+            <strong>45.4%</strong> had a qualifying psychiatric prescription fill, a
+            mental-health-condition-linked office visit, or both recorded in 2022.
+            The remaining adults should not automatically be described as untreated
+            because the public files may not capture every type of care.
+          </p>
+          <p>
+            Among the <strong>3,077 adults with repeated K6 measurements</strong>, the
+            average score changed by only <strong>0.01 points</strong> (95% CI -0.17 to
+            0.20). That average concealed substantial movement: some adults improved,
+            some worsened, and others remained above or below the threshold. Following
+            those transitions produced a clearer picture than reporting only one
+            average change.
+          </p>
+        </div>
+
+        <div class="summary-conclusion">
+          <h3>Overall conclusion</h3>
+          <p>
+            Elevated distress was common, often persisted, and was associated with more
+            later activity limitation. The selected prescription and office-visit
+            records showed only part of the care surrounding distress, and just 4.9% of
+            543 adults coded as uninsured had one of those treatment records. The
+            two-level baseline K6 rule had lower probability error than the prevalence
+            baseline, regularized logistic regression, and depth-3 constrained decision
+            tree in one internal comparison. Regularized logistic regression ranked
+            outcomes best. None has demonstrated clinical use.
+            No comparison here shows that treatment, insurance, or a change in distress
+            caused a later outcome.
+          </p>
+        </div>
+
+        <section class="population-map" aria-labelledby="population-map-title">
+          <div>
+            <p class="eyebrow">Population map</p>
+            <h3 id="population-map-title">Each question uses its own eligible adults</h3>
+          </div>
+          <dl>
+            <div>
+              <dt>Panel source</dt>
+              <dd><strong>8,292 people</strong><span>All adults and children in Panel 27; not one common denominator.</span></dd>
+            </div>
+            <div>
+              <dt>Adult treatment landscape</dt>
+              <dd><strong>6,546 adults</strong><span>Positive two-year survey weight; broad 2022 recorded-care estimates.</span></dd>
+            </div>
+            <div>
+              <dt>Repeated K6</dt>
+              <dd><strong>3,077 adults</strong><span>Valid earlier and later K6 scores plus the matching survey weight.</span></dd>
+            </div>
+            <div>
+              <dt>Persistence comparison</dt>
+              <dd><strong>748 adults</strong><span>Earlier K6 at least 5 and a valid later K6 score.</span></dd>
+            </div>
+            <div>
+              <dt>Fill continuation</dt>
+              <dd><strong>1,370 adults</strong><span>At least one class-identified psychiatric fill recorded in 2022.</span></dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Analysis sections">
+      <div class="tab-inner" role="tablist">
+        <button role="tab" aria-selected="true" aria-controls="overview" id="tab-overview">
+          Overview
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="treatment" id="tab-treatment">
+          Treatment
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="symptoms" id="tab-symptoms">
+          Symptoms & functioning
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="access" id="tab-access">
+          Access & costs
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="modeling" id="tab-modeling">
+          Modeling
+        </button>
+        <button role="tab" aria-selected="false" aria-controls="methods" id="tab-methods">
+          Methods
+        </button>
+      </div>
+    </nav>
+
+    <main id="main">
+      <section class="panel overview-panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="content">
+          <aside class="overview-boundary" aria-labelledby="overview-boundary-title">
+            <h2 id="overview-boundary-title">How to read these findings</h2>
+            <p>
+              This is a survey-weighted observational analysis. Prescription fills and
+              recorded continuation do not prove medication use or adherence;
+              psychological-distress screening scores are not diagnoses; medication
+              classes can have multiple indications; and the selected office-visit
+              records do not capture every form of care. No observed treatment does
+              not mean that no treatment occurred. The project does not establish
+              causal effects, rank treatments, or make clinical recommendations.
+            </p>
+          </aside>
+          <div class="headline-findings" aria-label="Three headline findings">
+            <article>
+              <strong data-finding="baseline_elevated_k6">Loading…</strong>
+              <span>among 3,077 adults with valid K6 in both rounds</span>
+            </article>
+            <article>
+              <strong data-finding="persistent_elevated_k6">Loading…</strong>
+              <span>among 748 adults above the project threshold at baseline</span>
+            </article>
+            <article>
+              <strong data-finding="observed_fill_continuation">Loading…</strong>
+              <span>among 1,370 adults with a class-identified fill in 2022</span>
+            </article>
+          </div>
+        </div>
+        <div class="story-band">
+          <div class="content two-column">
+            <div>
+              <p class="section-number">01</p>
+              <h2>A stable average hid a lot of movement</h2>
+              <p>
+                Mean K6 barely changed across the population. But adults crossed the
+                elevated-distress threshold in both directions. The transition view is more
+                informative than a single average.
+              </p>
+              <button class="text-action" data-open-tab="symptoms">
+                Read the symptom story <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <figure>
+              <img
+                src="assets/k6-transitions.svg"
+                alt="Matrix showing weighted movement between lower and elevated K6 distress scores from Round 2 to Round 4."
+              />
+              <figcaption>
+                Row-weighted transitions among 3,077 adults with repeated K6 and positive LSAQWT.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="treatment" role="tabpanel" aria-labelledby="tab-treatment" hidden>
+        <div class="content">
+          <p class="eyebrow">Treatment landscape</p>
+          <h1>Recorded care took several forms</h1>
+          <p class="lead">
+            These percentages describe all 6,546 eligible adults with a positive
+            two-year survey weight, not only adults with elevated distress or an
+            identified mental-health condition. They should not be read as the share
+            who needed care.
+          </p>
+          <p class="lead">
+            I used official Multum medication codes to identify broad psychiatric
+            prescription classes. For office care, I counted a visit only when the
+            condition-event files linked it to a condition whose clinical category
+            began with MBD, the code family used here for mental-health conditions.
+            “No observed treatment” means neither selected record appears in these
+            files. It does not mean that no care occurred or that an unmet need existed.
+          </p>
+          <figure class="wide-figure">
+            <img
+              src="assets/treatment-landscape.svg"
+              alt="Horizontal bars with confidence intervals for no observed treatment, medication only, services only, and medication plus services."
+            />
+            <figcaption>
+              Weighted 2022 estimates among 6,546 eligible Panel 27 adults; error bars
+              are 95% confidence intervals. The categories describe records, not need.
+            </figcaption>
+          </figure>
+          <div class="story-grid">
+            <div>
+              <h2>Year-to-year records</h2>
+              <p data-copy="observed_fill_continuation"></p>
+            </div>
+            <div>
+              <h2>Medication classes overlap</h2>
+              <div class="class-bars" id="class-bars" aria-label="Medication class distribution"></div>
+              <p class="note">
+                People may appear in more than one class. Class membership does not establish indication.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="symptoms" role="tabpanel" aria-labelledby="tab-symptoms" hidden>
+        <div class="content">
+          <p class="eyebrow">Longitudinal outcomes</p>
+          <h1>Individual changes told more than the overall mean</h1>
+          <p class="lead">
+            Round 2 was collected roughly in fall 2022 and serves as the earlier
+            measurement; Round 4 was collected roughly in fall 2023 and serves as the
+            later one. K6 asks six questions about psychological distress and ranges
+            from 0 to 24. PHQ-2 asks two questions about depressive symptoms and ranges
+            from 0 to 6.
+          </p>
+          <p class="lead">
+            I used K6 5 or higher and PHQ-2 3 or higher as project screening
+            thresholds. K6 5 was selected during feasibility work because the 13-plus
+            severe-distress group was too small for the planned model: 109 adults
+            started above 13 and 50 remained there. The threshold of 5 represents
+            elevated burden for this analysis, not a diagnosis or a claim that it is
+            the correct threshold for another use.
+          </p>
+          <div class="finding-table" role="table" aria-label="Symptom findings">
+            <div role="row" class="table-header">
+              <span role="columnheader">Question</span>
+              <span role="columnheader">Estimate</span>
+              <span role="columnheader">What it means</span>
+            </div>
+            <div role="row" data-row="baseline_elevated_phq2"></div>
+            <div role="row" data-row="persistent_elevated_phq2"></div>
+            <div role="row" data-row="persistent_elevated_k6"></div>
+            <div role="row" data-row="mean_k6_change"></div>
+          </div>
+          <div class="comparison-band">
+            <div>
+              <span>466 adults with persistent elevated K6 and a valid response</span>
+              <strong data-finding="activity_limit_persistent_k6">Loading…</strong>
+              <small>follow-up activity limitation</small>
+            </div>
+            <div>
+              <span>281 adults who moved below the threshold and had a valid response</span>
+              <strong data-finding="activity_limit_nonpersistent_k6">Loading…</strong>
+              <small>follow-up activity limitation</small>
+            </div>
+          </div>
+          <p class="caution">
+            This difference is unadjusted. Baseline severity, physical health, access,
+            treatment history, and unmeasured circumstances can differ between groups.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel" id="access" role="tabpanel" aria-labelledby="tab-access" hidden>
+        <div class="content">
+          <p class="eyebrow">Access, affordability, and use</p>
+          <h1>Recorded care differed by insurance and access measures</h1>
+          <p class="lead">
+            Only a small weighted share of uninsured adults had a classified psychiatric
+            fill or condition-linked office visit recorded. Insurance is not randomly
+            assigned, and the files cannot explain every route into or out of care.
+          </p>
+          <div class="narrative-findings">
+            <article data-narrative="treatment_among_uninsured"></article>
+            <article data-narrative="delayed_care_elevated_k6"></article>
+            <article data-narrative="rx_oop_psychiatric_medication_users"></article>
+            <article data-narrative="total_expense_persistent_k6"></article>
+          </div>
+          <p class="caution">
+            Expenditure distributions are strongly right-skewed. Means describe population
+            burden but should not be read as a typical individual bill.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel" id="modeling" role="tabpanel" aria-labelledby="tab-modeling" hidden>
+        <div class="content">
+          <p class="eyebrow">Prediction using baseline information</p>
+          <h1>More variables improved ranking, but not probability accuracy</h1>
+          <p class="lead">
+            The exact question was whether a Round 4 K6 score would remain at 5 or
+            higher among the 748 adults whose Round 2 K6 score was already at least 5.
+            I split people once into 523 development records and 225 internal comparison
+            records. This random split within one panel is not a test on a later year or
+            a different population.
+          </p>
+          <p class="lead">
+            The prevalence baseline gave everyone the same estimated persistence rate.
+            The simple K6 rule separated baseline scores of 5–8 from scores of 9 or
+            higher and assigned each group the persistence rate observed in the
+            development data. I also compared regularized logistic regression and a
+            depth-3 constrained decision tree.
+          </p>
+
+          <dl class="prediction-definition">
+            <div>
+              <dt>Exact outcome</dt>
+              <dd>Round 4 K6 remained at 5 or higher among adults whose Round 2 K6 was already at least 5.</dd>
+            </div>
+            <div>
+              <dt>When I estimated it</dt>
+              <dd>After the Round 2 and 2022 baseline information was available, before the Round 4 follow-up screening.</dd>
+            </div>
+            <div>
+              <dt>One observation</dt>
+              <dd>One adult from the 748-person baseline-elevated K6 group.</dd>
+            </div>
+            <div>
+              <dt>Information available</dt>
+              <dd>Baseline screening scores, age and education, 2022 care and spending, physical conditions, functioning, insurance, employment, access, and recorded treatment.</dd>
+            </div>
+          </dl>
+
+          <section class="model-family-guide" aria-labelledby="mental-model-families">
+            <h2 id="mental-model-families">What I compared and why</h2>
+            <ol>
+              <li>
+                <strong>Survey-weighted prevalence baseline.</strong> It gave every adult
+                the same persistence probability observed in the development group. I
+                included it as the minimum no-personalization reference.
+              </li>
+              <li>
+                <strong>Two-level baseline K6 rule.</strong> It split starting K6 scores
+                into 5–8 and 9 or higher, then used each development group’s observed
+                persistence rate. I included it to test one transparent difference in
+                starting distress.
+              </li>
+              <li>
+                <strong>Regularized logistic regression.</strong> It combined the
+                baseline measures into an additive score while shrinking unstable
+                coefficients. I included it to test whether broader information improved
+                ranking without using a highly flexible method.
+              </li>
+              <li>
+                <strong>Depth-3 constrained decision tree.</strong> It used a small
+                number of if-then splits and required at least 40 development records in
+                each final group. I included it as an inspectable nonlinear comparison.
+              </li>
+            </ol>
+          </section>
+
+          <dl class="model-role-summary">
+            <div>
+              <dt>Strongest ranking</dt>
+              <dd>Regularized logistic regression, with precision-recall AUC 0.765 in the 225-person internal comparison.</dd>
+            </div>
+            <div>
+              <dt>Most accurate probabilities</dt>
+              <dd>The two-level baseline K6 rule had the lowest Brier score, 0.224. Lower probability error is better.</dd>
+            </div>
+            <div>
+              <dt>Worked cutoff example</dt>
+              <dd>The two-level K6 rule at 0.664: 76.9% precision and 46.6% recall.</dd>
+            </div>
+            <div>
+              <dt>Reference retained</dt>
+              <dd>The two-level K6 rule, as an exploratory reference rather than a clinical tool.</dd>
+            </div>
+          </dl>
+
+          <div class="model-guardrails">
+            <p>
+              <strong>How I chose:</strong> I prioritized probability error and
+              simplicity after reviewing this one internal split. Ranking was not the
+              only criterion because a health-related percentage should be
+              understandable and reasonably calibrated. That choice was not protected
+              by a separate validation set and needs confirmation in another panel.
+            </p>
+            <p>
+              <strong>Demonstrated use:</strong> None. This is a retrospective research
+              comparison, not a clinical or operational system.
+            </p>
+            <p>
+              <strong>Never use it to:</strong> diagnose, prescribe, choose medication,
+              deny care, price insurance, rank people, display individual risk, or
+              assume that changing one input would change the outcome.
+            </p>
+          </div>
+
+          <div class="model-summary">
+            <dl>
+              <div><dt>Cohort</dt><dd id="model-cohort">Loading…</dd></div>
+              <div><dt>Outcome</dt><dd id="model-outcomes">Loading…</dd></div>
+              <div><dt>Split</dt><dd>70/30 split by person</dd></div>
+              <div><dt>Reference</dt><dd id="selected-model">Loading…</dd></div>
+            </dl>
+            <figure>
+              <img
+                src="assets/model-calibration.svg"
+                alt="Calibration points for the selected baseline K6 rule compared with the ideal diagonal."
+              />
+              <figcaption>Survey-weighted internal calibration; no individual predictions are shown.</figcaption>
+            </figure>
+          </div>
+          <div class="model-table-wrap">
+            <table>
+              <caption>Survey-weighted performance in the 225-person internal comparison</caption>
+              <thead><tr><th>Approach</th><th>ROC AUC</th><th>PR AUC</th><th>Brier ↓</th></tr></thead>
+              <tbody id="model-table"></tbody>
+            </table>
+          </div>
+          <p class="caution" id="model-decision"></p>
+          <p class="caution">
+            ROC AUC and precision-recall AUC summarize how models rank outcomes across
+            cutoffs; neither is percent accuracy. Precision asks how often an alert was
+            correct, recall asks how many actual cases were found, and calibration asks
+            whether predicted percentages matched what was observed.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel" id="methods" role="tabpanel" aria-labelledby="tab-methods" hidden>
+        <div class="content">
+          <p class="eyebrow">How I built and checked the analysis</p>
+          <h1>How I linked people, prescriptions, conditions, and visits without double-counting</h1>
+          <p class="lead">
+            I first kept each kind of record separate: one person, one prescription
+            fill, one reported condition, or one office visit. I connected them using
+            the MEPS identifiers, then summarized prescriptions and visits for each
+            person before comparing groups. This prevented people with frequent care
+            from being counted repeatedly. Each question includes the adults with the
+            required records and uses the survey weight designed for that group.
+          </p>
+          <p class="lead">
+            A survey weight says how many U.S. adults a participant represents. LONGWT
+            is the two-year weight I used for general adult analyses; LSAQWT is the
+            weight for people eligible for the repeated self-administered screening
+            measures. MEPS strata and primary sampling units describe how the sample
+            was organized, so I kept them when calculating confidence intervals. For a
+            subgroup estimate, such as uninsured adults, I focused the result on that
+            group while retaining the full survey design.
+          </p>
+          <ol class="method-steps">
+            <li><strong>Keeping source values intact</strong><span>I preserved MEPS missing and inapplicable codes until each measure was defined.</span></li>
+            <li><strong>Preventing duplicate counts</strong><span>I removed repeated links between conditions and visits before summarizing care for each person.</span></li>
+            <li><strong>Classifying prescriptions</strong><span>I used the 16 official medication-class fields instead of guessing from drug names.</span></li>
+            <li><strong>Representing U.S. adults</strong><span>Repeated screening outcomes use the weight for people with eligible responses in both years; other outcomes use the general two-year weight.</span></li>
+            <li><strong>Calculating confidence intervals</strong><span>I included the MEPS strata and primary sampling units so the intervals reflect how the survey sampled people.</span></li>
+          </ol>
+          <div class="responsibility">
+            <h2>What these results do not show</h2>
+            <p>
+              MEPS is observational. Fills do not prove adherence. Screening scores do not
+              establish diagnoses. Medication classes have multiple indications. Office-visit
+              records do not capture every form of mental-health care, and no observed
+              treatment does not mean no treatment occurred. Treatment groups differ before
+              treatment, and no result here establishes that a recorded treatment caused an
+              outcome, ranks treatments, or supports a clinical recommendation.
+            </p>
+          </div>
+          <div class="method-links">
+            <a href="https://github.com/FollowingJCABIC/mental-health-treatment-analytics/blob/main/docs/survey-methodology.md">How I calculated the population estimates</a>
+            <a href="https://github.com/FollowingJCABIC/mental-health-treatment-analytics/blob/main/docs/medication-classification.md">How I classified prescription records</a>
+            <a href="https://github.com/FollowingJCABIC/mental-health-treatment-analytics/blob/main/docs/prediction-model-evaluation.md">How I evaluated the prediction models</a>
+            <a href="https://github.com/FollowingJCABIC/mental-health-treatment-analytics/tree/main/sql/12_query_gallery">Explore the SQL</a>
+            <a href="https://github.com/FollowingJCABIC/mental-health-treatment-analytics/blob/main/docs/interpretation-and-limits.md">How to interpret the results</a>
+            <a href="https://github.com/FollowingJCABIC/mental-health-treatment-analytics/blob/main/docs/project-walkthrough.md">Analysis walkthrough</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="content">
+        <div>
+          <p>Source: AHRQ Medical Expenditure Panel Survey, Panel 27 public-use files.</p>
+          <p>Aggregate analysis only · Not medical advice or clinical decision support.</p>
+        </div>
+        <nav class="footer-contact-links" aria-label="Contact Jose Chavez">
+          <a href="https://www.linkedin.com/in/jose-chavez-79841a1b4/">LinkedIn</a>
+          <a href="https://github.com/FollowingJCABIC">GitHub</a>
+          <a href="mailto:jose.gj.chavez@gmail.com">Email</a>
+        </nav>
+      </div>
+    </footer>
+    <noscript>This analysis requires JavaScript to load the generated aggregate findings.</noscript>
+  </body>
+</html>

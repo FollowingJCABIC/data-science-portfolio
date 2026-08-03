@@ -1,0 +1,32 @@
+{
+  "name": "data-science-portfolio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate:flagship-snapshot && npm run validate:from-search-to-hire-snapshot && npm run validate:faith-family-civic-life-snapshot && npm run validate:project-networks && npm run validate:public-boundaries && npm run check:secrets && vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "validate:flagship-snapshot": "node scripts/validate-flagship-summaries.mjs --snapshot-only",
+    "validate:flagship-summaries": "node scripts/validate-flagship-summaries.mjs",
+    "validate:from-search-to-hire": "node scripts/sync-from-search-to-hire-summary.mjs --validate-only",
+    "validate:from-search-to-hire-snapshot": "node scripts/sync-from-search-to-hire-summary.mjs --snapshot-only",
+    "validate:faith-family-civic-life": "node scripts/sync-faith-family-civic-life-summary.mjs --validate-only",
+    "validate:faith-family-civic-life-snapshot": "node scripts/sync-faith-family-civic-life-summary.mjs --snapshot-only",
+    "validate:project-networks": "node scripts/validate-project-networks.mjs",
+    "validate:public-boundaries": "node scripts/validate-public-boundaries.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:routes": "node scripts/check-routes.mjs",
+    "check:browser": "node scripts/check-browser.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.5",
+    "playwright": "^1.62.1",
+    "vite": "^8.2.0"
+  }
+}

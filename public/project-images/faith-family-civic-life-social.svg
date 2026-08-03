@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Faith, Family, Civic Life, and Flourishing</title>
+  <desc id="desc">A personal data science project by Jose Chavez, represented by five distinct intersecting lines.</desc>
+  <rect width="1200" height="630" fill="#f8f7f2"/>
+  <text x="76" y="82" fill="#a55643" font-family="Inter, system-ui, sans-serif" font-size="21" font-weight="700">
+    JOSE CHAVEZ · PERSONAL DATA SCIENCE PROJECT
+  </text>
+  <text x="76" y="180" fill="#20242b" font-family="Georgia, Times New Roman, serif" font-size="67">
+    <tspan x="76">Faith, Family, Civic Life,</tspan>
+    <tspan x="76" dy="80">and Flourishing</tspan>
+  </text>
+  <text x="76" y="375" fill="#626970" font-family="Inter, system-ui, sans-serif" font-size="27">
+    What holds people and communities together?
+  </text>
+  <g transform="translate(76 420)" fill="none" stroke-linecap="round" stroke-width="7">
+    <path d="M0 24 C170 24 190 114 356 114 S578 38 1035 38" stroke="#29375f"/>
+    <path d="M0 58 C167 58 217 84 377 84 S612 160 1035 160" stroke="#a55643"/>
+    <path d="M0 96 C154 96 214 47 394 47 S624 123 1035 123" stroke="#9b7828"/>
+    <path d="M0 133 C160 133 225 67 406 67 S633 142 1035 142" stroke="#7f91a3"/>
+    <path d="M0 171 C158 171 230 105 410 105 S632 73 1035 73" stroke="#343a40"/>
+  </g>
+</svg>

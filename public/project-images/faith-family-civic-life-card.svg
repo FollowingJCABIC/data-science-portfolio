@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+  <title id="title">Faith, Family, Civic Life, and Flourishing</title>
+  <desc id="desc">A conceptual arrangement of five intersecting lines representing distinct forms of social life. It is not a research finding.</desc>
+  <rect width="720" height="420" fill="#f8f7f2"/>
+  <g transform="translate(54 54)">
+    <text x="0" y="0" dominant-baseline="hanging" fill="#a55643" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">
+      PERSONAL DATA SCIENCE PROJECT
+    </text>
+    <text x="0" y="52" fill="#20242b" font-family="Georgia, Times New Roman, serif" font-size="38">
+      <tspan x="0" dy="0">Faith, Family,</tspan>
+      <tspan x="0" dy="47">Civic Life, and</tspan>
+      <tspan x="0" dy="47">Flourishing</tspan>
+    </text>
+  </g>
+  <g transform="translate(390 50)" fill="none" stroke-linecap="round" stroke-width="4">
+    <path d="M0 52 C65 52 73 178 140 178 S225 67 278 67" stroke="#29375f"/>
+    <path d="M0 94 C68 94 87 140 151 140 S227 246 278 246" stroke="#a55643"/>
+    <path d="M0 144 C61 144 86 84 158 84 S227 181 278 181" stroke="#9b7828"/>
+    <path d="M0 198 C63 198 91 111 164 111 S230 211 278 211" stroke="#7f91a3"/>
+    <path d="M0 258 C63 258 92 189 166 189 S230 103 278 103" stroke="#343a40"/>
+  </g>
+  <line x1="54" y1="358" x2="666" y2="358" stroke="#d7d6cf"/>
+  <text x="54" y="386" fill="#626970" font-family="Inter, system-ui, sans-serif" font-size="14">
+    Research design and source audit
+  </text>
+</svg>

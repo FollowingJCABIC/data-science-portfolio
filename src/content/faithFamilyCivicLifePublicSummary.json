@@ -1,0 +1,165 @@
+{
+  "projectSlug": "faith-family-civic-life",
+  "title": "Faith, Family, Civic Life, and Flourishing",
+  "siteClassification": "Personal data science project",
+  "statusStage": "initial_findings",
+  "statusLabel": "Initial empirical study completed",
+  "mainQuestion": "What holds people and communities together?",
+  "overview": "A completed first empirical release using the General Social Survey to examine changing patterns of marriage, religious life, friendship, volunteering, technology, and reported wellbeing in the United States.",
+  "authorNote": "I began this project with a personal question: what gives people and communities connection, continuity, and meaning? My own interest in faith is part of why I chose the subject, but it is not the answer imposed on the data. In this first release, I compare several forms of social life separately and show where the evidence is clear, limited, or unable to decide.",
+  "currentEvidenceStatement": "Eight focused questions were evaluated with the 1972-2024 General Social Survey. The first release reports survey-weighted descriptive estimates with design-based uncertainty. ATUS, CPS Civic Life, and NSFG remain separate future extensions.",
+  "findings": [
+    {
+      "id": "marriage_change",
+      "headline": "Among adults ages 25-34, the weighted share currently married fell from 70.3% in the 1975-1978 waves to 40.6% in 2022-2024.",
+      "interpretation": "Marriage now occupies a smaller part of young adulthood than it did in the late 1970s.",
+      "caution": "These are repeated cross-sections, not the same people followed over time, and they do not identify why marriage was delayed or forgone."
+    },
+    {
+      "id": "education_marriage",
+      "headline": "In 2022-2024, 68.0% of adults ages 30-49 with a bachelor's degree or more were married, compared with 54.3% of those without a bachelor's degree.",
+      "interpretation": "A marriage gap by education is visible in recent waves even though it was not visible in the earliest comparison period.",
+      "caution": "Education is also related to age, income, employment, and other conditions; this descriptive gap is not a causal effect of a degree."
+    },
+    {
+      "id": "faith_change",
+      "headline": "The unaffiliated share rose from 7.9% in 1983-1993 to 26.6% in 2022-2024, while attendance and prayer followed different paths.",
+      "interpretation": "Religious identity, organized participation, and private practice did not move as one interchangeable measure.",
+      "caution": "Period pools improve sample support but conceal year-to-year movement; prayer is available for a shorter historical period."
+    },
+    {
+      "id": "identity_practice",
+      "headline": "Among adults reporting a Christian preference in the pooled 2018, 2022, and 2024 waves, 48.8% attended services monthly or more.",
+      "interpretation": "A Christian identity did not automatically imply regular institutional participation, and some unaffiliated adults still reported private prayer.",
+      "caution": "The survey measures reported identity and frequency, not sincerity, doctrine, repentance, or moral worth."
+    },
+    {
+      "id": "friend_socializing",
+      "headline": "The share reporting an evening with friends at least weekly declined from 22.9% in 1975-1986 to 17.9% in 2022-2024.",
+      "interpretation": "One durable measure of face-to-face social activity became less common across the observed periods.",
+      "caution": "Evenings with friends do not capture daytime contact, family interaction, online communication, friendship quality, or loneliness."
+    },
+    {
+      "id": "internet_connection",
+      "headline": "In the 2024 internet module, 20.4% of respondents agreed they would feel lonely without the internet; the estimate was 28.8% among ages 18-29.",
+      "interpretation": "Internet-mediated connection mattered to a minority overall and was more commonly acknowledged by younger adults.",
+      "caution": "These are attitudes, not measured screen time, and they cannot show whether internet use causes or prevents loneliness."
+    },
+    {
+      "id": "civic_participation",
+      "headline": "In the 2012 volunteer module, 52.5% of monthly-or-more attenders reported volunteering, compared with 28.1% of adults attending less often.",
+      "interpretation": "Religious participation and measured volunteering were associated in both modules.",
+      "caution": "The 2018 question explicitly includes religious organizations, and neither comparison establishes that attendance caused volunteering."
+    }
+  ],
+  "publicClaimsBlocked": false,
+  "dataSources": [
+    {
+      "id": "gss",
+      "name": "General Social Survey",
+      "owner": "NORC at the University of Chicago",
+      "release": "1972-2024 cumulative cross-sectional file, Release 3a",
+      "releaseDate": "July 2026",
+      "role": "Long-term beliefs, identities, relationships, attitudes, and reported wellbeing",
+      "status": "acquired_and_audited",
+      "officialUrl": "https://gss.norc.org/get-the-data/stata.html"
+    },
+    {
+      "id": "atus",
+      "name": "American Time Use Survey",
+      "owner": "U.S. Bureau of Labor Statistics",
+      "release": "2003-2025 multi-year microdata",
+      "releaseDate": "June 2026",
+      "role": "What people reported doing during one diary day",
+      "status": "official_release_verified",
+      "officialUrl": "https://www.bls.gov/tus/data/datafiles-0325.htm"
+    },
+    {
+      "id": "atus_wellbeing",
+      "name": "ATUS Well-Being Module",
+      "owner": "U.S. Bureau of Labor Statistics",
+      "release": "2010, 2012, and 2013 multi-year module",
+      "releaseDate": "July 2014",
+      "role": "How selected activities felt during a respondent's diary day",
+      "status": "official_release_verified",
+      "officialUrl": "https://www.bls.gov/tus/data/wbdatafiles_1013.htm"
+    },
+    {
+      "id": "cps_civic",
+      "name": "CPS Volunteering and Civic Life",
+      "owner": "U.S. Census Bureau and AmeriCorps",
+      "release": "Primary comparison years 2017, 2019, 2021, and 2023",
+      "releaseDate": "Multiple releases",
+      "role": "Formal volunteering, informal help, and measured civic participation",
+      "status": "official_release_pages_verified",
+      "officialUrl": "https://www.census.gov/data/datasets/2023/demo/cps/cps-volunteer.html"
+    },
+    {
+      "id": "nsfg",
+      "name": "National Survey of Family Growth",
+      "owner": "National Center for Health Statistics",
+      "release": "2022-2023 public-use files",
+      "releaseDate": "December 11, 2024",
+      "role": "Detailed family and relationship histories in a later module",
+      "status": "later_module_verified",
+      "officialUrl": "https://www.cdc.gov/nchs/nsfg/nsfg-2022-2023-puf.htm"
+    }
+  ],
+  "verifiedSourceFacts": [
+    {
+      "id": "gss_archive",
+      "statement": "The GSS Release 3a archive is present locally with SHA-256 d4fd4e5057d53d6023e55d5114685430321c3ab00ef2bc11099c2358efc65dfe."
+    },
+    {
+      "id": "gss_shape",
+      "statement": "The cumulative GSS data file contains 75,699 respondent records and 6,943 variables."
+    },
+    {
+      "id": "gss_comparability",
+      "statement": "The 2024 GSS used a multimode design and added privacy-related recodes that require variable-by-variable comparability review."
+    },
+    {
+      "id": "atus_diary",
+      "statement": "ATUS represents one diary day per respondent; that day must not be described as a permanent lifestyle."
+    },
+    {
+      "id": "wellbeing_selection",
+      "statement": "The 2010, 2012, and part of the 2013 Well-Being Module had an activity-selection error; adjusted activity weights are required."
+    }
+  ],
+  "conceptualVisuals": [
+    {
+      "id": "social_threads",
+      "label": "Conceptual map - not a research finding",
+      "status": "implemented"
+    }
+  ],
+  "predictiveModel": {
+    "used": false,
+    "explanation": "No predictive model was used. The first release asks historical and associational questions that are better answered with transparent survey-weighted comparisons and visible uncertainty."
+  },
+  "mainLimitation": "The source surveys contain different respondents, years, questions, and units of observation. They can contribute separate evidence about shared concepts, but they cannot be merged into one universal person record.",
+  "publicUrls": {
+    "portfolioOverview": "https://website-react-fbd.vercel.app/personal-projects/faith-family-civic-life",
+    "personalProjects": "https://website-react-fbd.vercel.app/personal-projects"
+  },
+  "generatedAt": "2026-07-29T19:42:14.765731+00:00",
+  "pipelineVersion": "0.2.0",
+  "analysisRelease": {
+    "releaseId": "gss-initial-empirical-release-1",
+    "dataset": {
+      "name": "General Social Survey cumulative cross-sectional file",
+      "release": "1972-2024 Release 3a",
+      "records": 75699,
+      "representedPopulation": "Noninstitutionalized adults in the United States, subject to year-specific GSS sampling and eligibility rules",
+      "weight": "wtssps",
+      "design": "vstrat and vpsu",
+      "unit": "One survey respondent in one GSS cross-section"
+    },
+    "questionsEvaluated": 8,
+    "headlineFindings": 7,
+    "artifact": "artifacts/public-data/gss-release-1.json",
+    "table": "artifacts/tables/gss-release-1-estimates.csv"
+  },
+  "overallConclusion": "Across the measures available in the GSS, young adulthood became less centered on marriage, marriage became more educationally stratified, religious identity and practice separated in important ways, weekly evenings with friends became less common, and religious attendance remained associated with volunteering. The 2024 internet module shows that online connection matters to some adults, especially younger adults, but it does not establish that technology caused isolation. These are population patterns and associations, not a single explanation of contemporary social life."
+}

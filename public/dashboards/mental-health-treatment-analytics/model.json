@@ -1,0 +1,93 @@
+{
+  "target": "Round 4 K6 >= 5 among adults with Round 2 K6 >= 5",
+  "purpose": "Internal research comparison of baseline information; not clinical decision support.",
+  "cohort_n": 748,
+  "outcome_n": 467,
+  "train_n": 523,
+  "test_n": 225,
+  "split": "70/30 person-level stratified internal comparison with deterministic seed",
+  "features": [
+    "k6_baseline",
+    "phq2_baseline",
+    "vmcs_baseline",
+    "baseline_age",
+    "education_years",
+    "fills_y1",
+    "mh_visits_y1",
+    "rx_oop_y1",
+    "work_limitation_y1",
+    "office_visits_y1",
+    "emergency_visits_y1",
+    "total_expense_y1",
+    "physical_comorbidity_count",
+    "sex_code",
+    "baseline_poverty_category",
+    "baseline_insurance",
+    "baseline_employment",
+    "baseline_no_usual_source",
+    "baseline_delayed_care",
+    "baseline_delayed_prescription",
+    "treatment_y1"
+  ],
+  "decision_threshold": 0.6644068810639194,
+  "selected_model": "k6_rule_baseline",
+  "selection_reason": "In this one internal comparison, the two-level K6 rule had the lowest Brier score, while regularized logistic regression ranked outcomes best. I retained the simpler rule as an exploratory reference after reviewing these results. That choice needs confirmation in another panel, and no approach has demonstrated clinical or operational use.",
+  "metrics": {
+    "regularized_logistic": {
+      "roc_auc": 0.6337452067600073,
+      "pr_auc": 0.7648967074980122,
+      "brier": 0.23652332900827117,
+      "precision": 0.7089404301874888,
+      "recall": 0.6677794643123035,
+      "f1": 0.6877446350434891,
+      "specificity": 0.5332104754732011
+    },
+    "constrained_tree": {
+      "roc_auc": 0.5974928623846968,
+      "pr_auc": 0.7291531499668036,
+      "brier": 0.2404527396184728,
+      "precision": 0.6724993489039834,
+      "recall": 0.5114651493129928,
+      "f1": 0.5810309015482513,
+      "specificity": 0.5759156466514491
+    },
+    "prevalence_baseline": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.6299876968135362,
+      "brier": 0.23428787892157402,
+      "precision": 0.6299876968135367,
+      "recall": 1.0,
+      "f1": 0.7729968735900274,
+      "specificity": 0.0
+    },
+    "k6_rule_baseline": {
+      "roc_auc": 0.6138324776215448,
+      "pr_auc": 0.6947660382344012,
+      "brier": 0.22355904989003805,
+      "precision": 0.7689843033579438,
+      "recall": 0.46604261090481386,
+      "f1": 0.580358935247477,
+      "specificity": 0.7616223443382755
+    }
+  },
+  "calibration": [
+    {
+      "risk_band": "0.5264694515",
+      "n": 144,
+      "predicted": 0.5264694515169461,
+      "observed": 0.5441420910445569
+    },
+    {
+      "risk_band": "0.8448070301",
+      "n": 81,
+      "predicted": 0.8448070301045858,
+      "observed": 0.7689843033579441
+    }
+  ],
+  "limitations": [
+    "The outcome is a screening-burden threshold, not a diagnosis.",
+    "Survey-weighted prediction metrics do not remove confounding or measurement error.",
+    "One panel cannot establish performance in a later year or another population.",
+    "No public dashboard exposes person-level predictions."
+  ]
+}

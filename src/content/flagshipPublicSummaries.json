@@ -1,0 +1,724 @@
+{
+  "learning-analytics": {
+    "schemaVersion": 1,
+    "slug": "learning-analytics",
+    "title": "Learning Analytics: Engagement, Assessment, and Outcome Forecasting",
+    "question": "Can weekly course records identify an upcoming assessment problem early enough for a person to review the situation and offer support?",
+    "answer": "A time-safe next-assessment forecast found a useful but limited signal: at the reviewed threshold, about 62% of alerts were correct and 42% of actual assessment problems were found, with a median 26 days before the due date.",
+    "conclusion": "Earlier assessment history carried the clearest predictive information, while recent participation added timing and context. The result may support a carefully governed human review process, but it does not justify an automatic decision about a student.",
+    "openingFinding": {
+      "heading": "What the analysis found",
+      "finding": "Disengagement appeared before the course ended, and weekly records contained a useful but limited early signal of an upcoming missing or below-40 assessment.",
+      "evidenceGroups": [
+        {
+          "label": "Descriptive evidence",
+          "items": [
+            {
+              "label": "course attempts ended in recorded withdrawal",
+              "value": "10,156 of 32,593",
+              "detail": "31.2% of student-course attempts in OULAD."
+            },
+            {
+              "label": "typical weekly clicks fell from week 2 to week 12",
+              "value": "70 to 18.5",
+              "detail": "Recorded platform activity declined as courses progressed."
+            },
+            {
+              "label": "median weekly clicks also fell before recorded withdrawal",
+              "value": "26 to 10",
+              "detail": "Among withdrawing attempts, activity declined from 12 weeks before unregistration to one week before it."
+            },
+            {
+              "label": "missing-submission rates varied by course offering",
+              "value": "14.7% to 56.5%",
+              "detail": "A single universal rule would hide course context."
+            }
+          ]
+        },
+        {
+          "label": "Predictive evidence at the reviewed 0.50 threshold",
+          "items": [
+            {
+              "label": "alerts were correct",
+              "value": "61.6%",
+              "detail": "among flagged weekly snapshots."
+            },
+            {
+              "label": "actual problems were found",
+              "value": "42.1%",
+              "detail": "among actual next-assessment problems in later 2014J."
+            },
+            {
+              "label": "eligible later-test snapshots were flagged",
+              "value": "14.4%",
+              "detail": "out of 117,186 eligible weekly snapshots."
+            },
+            {
+              "label": "median lead time for correct alerts",
+              "value": "26 days",
+              "detail": "before the assessment due date."
+            }
+          ]
+        }
+      ],
+      "interpretation": "The signal could help prioritize records for human review, but it missed more than half of the actual cases.",
+      "decision": "The forecast could help an instructor decide which records deserve review; it should never automatically grade, rank, discipline, surveil, or deny an opportunity to a student.",
+      "limitation": "Clicks are platform traces, not motivation, intelligence, effort, attention, or learning; historical associations do not explain why a student struggled, and the forecast has not been prospectively validated for operational use.",
+      "cardFinding": "Student disengagement became visible before course completion, but the early-warning model was suitable only for limited human review."
+    },
+    "data": {
+      "source": "Open University Learning Analytics Dataset (OULAD), UCI Machine Learning Repository dataset 349",
+      "period": "2013–2014 course presentations",
+      "population": "32,593 anonymized student-course attempts across 22 course presentations",
+      "analyticalUnit": "One weekly snapshot for one student-course attempt with an upcoming non-exam assessment and known due date"
+    },
+    "keyFacts": [
+      {
+        "id": "course_attempts",
+        "value": 32593,
+        "display": "32,593",
+        "population": "student-course attempts in OULAD"
+      },
+      {
+        "id": "withdrawal_attempts",
+        "value": 10156,
+        "display": "10,156",
+        "population": "student-course attempts in OULAD with recorded withdrawal"
+      },
+      {
+        "id": "withdrawal_rate",
+        "value": 0.3116006504464149,
+        "display": "31.2%",
+        "population": "student-course attempts in OULAD"
+      },
+      {
+        "id": "weekly_clicks_week_2",
+        "value": 70,
+        "display": "70",
+        "population": "typical weekly platform clicks in course week 2"
+      },
+      {
+        "id": "weekly_clicks_week_12",
+        "value": 18.5,
+        "display": "18.5",
+        "population": "typical weekly platform clicks in course week 12"
+      },
+      {
+        "id": "withdrawal_clicks_12_weeks_before",
+        "value": 26,
+        "display": "26",
+        "population": "median weekly clicks among withdrawing attempts 12 weeks before unregistration"
+      },
+      {
+        "id": "withdrawal_clicks_1_week_before",
+        "value": 10,
+        "display": "10",
+        "population": "median weekly clicks among withdrawing attempts one week before unregistration"
+      },
+      {
+        "id": "missing_submission_rate_min",
+        "value": 0.1472584856396867,
+        "display": "14.7%",
+        "population": "AAA 2013J eligible assessment submissions"
+      },
+      {
+        "id": "missing_submission_rate_max",
+        "value": 0.5646952479338843,
+        "display": "56.5%",
+        "population": "CCC 2014B eligible assessment submissions"
+      },
+      {
+        "id": "test_snapshots",
+        "value": 117186,
+        "display": "117,186",
+        "population": "eligible weekly snapshots in the later 2014J test period"
+      },
+      {
+        "id": "test_positive_snapshots",
+        "value": 24724,
+        "display": "24,724",
+        "population": "2014J snapshots whose next assessment was missing by its due date or scored below 40"
+      },
+      {
+        "id": "test_prevalence",
+        "value": 0.2109808338880071,
+        "display": "21.1%",
+        "population": "eligible weekly snapshots in the later 2014J test period"
+      },
+      {
+        "id": "selected_precision",
+        "value": 0.6164723980829536,
+        "display": "61.6%",
+        "population": "weekly snapshots flagged at the reviewed 0.50 threshold"
+      },
+      {
+        "id": "selected_recall",
+        "value": 0.42141239281669635,
+        "display": "42.1%",
+        "population": "actual next-assessment problems in the later 2014J test period"
+      },
+      {
+        "id": "selected_flag_rate",
+        "value": 0.1442237127301896,
+        "display": "14.4%",
+        "population": "eligible weekly snapshots in the later 2014J test period"
+      },
+      {
+        "id": "median_lead_days",
+        "value": 26,
+        "display": "26 days",
+        "population": "correct alerts at the reviewed 0.50 threshold"
+      },
+      {
+        "id": "withdrawal_model_pr_auc",
+        "value": 0.08225078730776324,
+        "display": "0.082 PR AUC",
+        "population": "later 2014J weekly snapshots in the separate 28-day withdrawal investigation"
+      },
+      {
+        "id": "withdrawal_28d_prevalence",
+        "value": 0.03933917020804533,
+        "display": "3.9%",
+        "population": "later 2014J weekly snapshots followed by recorded withdrawal within 28 days"
+      },
+      {
+        "id": "withdrawal_28d_flag_rate",
+        "value": 0.30343215059819434,
+        "display": "30.3%",
+        "population": "later 2014J weekly snapshots flagged by the rejected 28-day withdrawal forecast"
+      },
+      {
+        "id": "withdrawal_28d_precision",
+        "value": 0.08003824737049328,
+        "display": "8.0%",
+        "population": "alerts from the rejected 28-day withdrawal forecast on later 2014J weekly snapshots"
+      },
+      {
+        "id": "withdrawal_28d_recall",
+        "value": 0.617353579175705,
+        "display": "61.7%",
+        "population": "recorded 28-day withdrawals in the later 2014J weekly snapshots"
+      }
+    ],
+    "target": {
+      "definition": "next assessment is missing by its due day or receives a score below 40",
+      "exclusions": "Exams are excluded because their due dates are often unavailable in OULAD."
+    },
+    "selectedModel": {
+      "name": "calibrated logistic regression",
+      "reviewedThreshold": 0.5,
+      "testPrAuc": 0.5939497869924096,
+      "testBrier": 0.1297496614147775
+    },
+    "modelExplanation": {
+      "kind": "predictive",
+      "outcome": "Whether the next non-exam assessment with a known due date would be missing by that date or receive a score below 40",
+      "predictionTime": "At the end of each course week, before the next eligible assessment was due",
+      "observation": "One weekly snapshot for one student in one course attempt",
+      "featureTypes": "Recent and cumulative platform activity, prior submissions and scores known by that week, already-missing assessments, progress, and course context; demographic fields were not used",
+      "families": [
+        {
+          "name": "Prevalence baseline",
+          "plainLanguage": "It gave every weekly snapshot the same event rate seen in the training courses.",
+          "reason": "It set the minimum no-personalization reference."
+        },
+        {
+          "name": "SQL rule baseline",
+          "plainLanguage": "It used fixed checks for inactivity, earlier missing work, or declining engagement.",
+          "reason": "It provided a transparent rule-based comparison."
+        },
+        {
+          "name": "Regularized logistic regression",
+          "plainLanguage": "It combined the available measures into an additive score while shrinking unstable coefficients.",
+          "reason": "It provided an inspectable statistical reference."
+        },
+        {
+          "name": "Constrained decision tree",
+          "plainLanguage": "It used a short sequence of if-then splits.",
+          "reason": "It tested a simple nonlinear alternative that a person could still inspect."
+        },
+        {
+          "name": "Gradient-boosted decision trees",
+          "plainLanguage": "They built many shallow trees in sequence so later trees could correct earlier errors.",
+          "reason": "They tested whether interactions and nonlinear patterns improved ranking."
+        },
+        {
+          "name": "Calibrated logistic regression",
+          "plainLanguage": "It adjusted the logistic regression probabilities using the 2014B validation courses.",
+          "reason": "It provided an inspectable probability and workload reference for the alert example."
+        }
+      ],
+      "strongestRanking": "Gradient-boosted decision trees ranked the later 2014J cases best, with precision-recall AUC 0.642.",
+      "bestProbabilities": "Gradient-boosted decision trees also had the lowest later-test Brier score, 0.123; lower probability error is better.",
+      "thresholdExample": "The worked 0.50 cutoff used calibrated logistic regression: it flagged 14.4% of 117,186 later-test weekly snapshots, with 61.6% precision, 42.1% recall, and a median 26-day lead for correct alerts.",
+      "retainedReference": "Calibrated logistic regression remains the recommended inspectable reference, not the top-scoring model.",
+      "selectionCriterion": "I valued coefficients, preprocessing, probability adjustment, and cutoff behavior that another analyst could inspect. Predictive performance mattered, but it was not the only criterion because the score would affect human review workload and potentially sensitive outreach.",
+      "practicalUse": "The result demonstrates retrospective prioritization on later historical courses. It has not been prospectively validated or used in an operational support process.",
+      "prohibitedUses": "The output should never automatically grade, admit, discipline, rank, surveil, or deny an opportunity to a student, and it should never be treated as a measure of intelligence, motivation, effort, or need."
+    },
+    "tools": [
+      "PostgreSQL",
+      "SQL",
+      "Python",
+      "temporal evaluation",
+      "calibration",
+      "responsible modeling"
+    ],
+    "limitation": "Platform clicks do not measure learning or motivation, historical associations do not explain why a student struggled, and the forecast has not been prospectively validated for operational use.",
+    "urls": {
+      "overview": "https://website-react-fbd.vercel.app/#/data-science/learning-analytics",
+      "fullAnalysis": "https://website-react-fbd.vercel.app/dashboards/learning-analytics/full-analysis",
+      "repository": "https://github.com/FollowingJCABIC/learning-analytics-oulad",
+      "technicalMethods": "https://github.com/FollowingJCABIC/learning-analytics-oulad/blob/main/docs/methodology.md"
+    }
+  },
+  "product-analytics": {
+    "schemaVersion": 1,
+    "slug": "product-analytics",
+    "title": "Product Analytics: Funnel, Retention, and Revenue Intelligence",
+    "question": "Should a product team investigate discovery, checkout, retention, or another part of the ecommerce journey first?",
+    "answer": "The largest observed loss in the strict purchase path occurred before product view, while more than half of sessions that reached checkout after every earlier stage went on to purchase.",
+    "conclusion": "The first product investigation should move upstream toward discovery and landing context. The generic checkout experiment should not launch as scoped because it would require about 87 days at observed traffic.",
+    "openingFinding": {
+      "heading": "What the analysis found",
+      "finding": "Checkout was not the first bottleneck to investigate. The largest observed loss in the strict purchase path occurred before visitors reached a product view.",
+      "evidenceGroups": [
+        {
+          "label": "Strict funnel sequence",
+          "items": [
+            {
+              "label": "eligible reconstructed sessions reached a product view",
+              "value": "77,020 of 360,129",
+              "detail": "21.4% of eligible reconstructed sessions."
+            },
+            {
+              "label": "product-view sessions reached cart",
+              "value": "15,167 of 77,020",
+              "detail": "19.7% of product-view sessions."
+            },
+            {
+              "label": "cart sessions reached checkout",
+              "value": "5,416 of 15,167",
+              "detail": "35.7% of cart sessions."
+            },
+            {
+              "label": "strict checkout sessions reached purchase",
+              "value": "2,834 of 5,416",
+              "detail": "52.3% of strict checkout sessions."
+            }
+          ]
+        },
+        {
+          "label": "Planning context",
+          "items": [
+            {
+              "label": "week-one first-observed retention",
+              "value": "4.29%",
+              "detail": "among 250,712 pseudonymous IDs observed early enough for a complete follow-up week."
+            },
+            {
+              "label": "required duration for the proposed generic desktop checkout experiment",
+              "value": "about 87 days",
+              "detail": "under the stated traffic, power, significance, and assignment assumptions."
+            }
+          ]
+        }
+      ],
+      "interpretation": "The first useful investigation moves upstream toward product discovery, landing context, and measurement of product-view events.",
+      "decision": "Investigate discovery and landing context before prioritizing a generic checkout redesign; do not launch the checkout experiment as scoped without a stronger reason or a more practical design.",
+      "limitation": "The sample is short, historical, obfuscated public data. It identifies where recorded sessions left the observed path, not what caused purchasing behavior, and it does not describe a current production store.",
+      "cardFinding": "The largest funnel loss occurred before product view, making discovery a more urgent investigation than checkout."
+    },
+    "data": {
+      "source": "Google Analytics public GA4 obfuscated ecommerce sample in BigQuery",
+      "period": "2020-11-01 through 2021-01-31",
+      "population": "4,295,584 public ecommerce events observed over 92 days",
+      "analyticalUnit": "Reconstructed sessions for the ordered funnel; pseudonymous IDs for retention; transaction IDs for revenue"
+    },
+    "keyFacts": [
+      {
+        "id": "source_events",
+        "value": 4295584,
+        "display": "4,295,584",
+        "population": "events in the public GA4 sample"
+      },
+      {
+        "id": "eligible_sessions",
+        "value": 360129,
+        "display": "360,129",
+        "population": "sessions with both a pseudonymous user ID and recorded session ID"
+      },
+      {
+        "id": "product_view_sessions",
+        "value": 77020,
+        "display": "77,020",
+        "population": "eligible reconstructed sessions that reached a product view"
+      },
+      {
+        "id": "product_view_rate",
+        "value": 0.213868,
+        "display": "21.4%",
+        "population": "360,129 eligible reconstructed sessions"
+      },
+      {
+        "id": "cart_sessions",
+        "value": 15167,
+        "display": "15,167",
+        "population": "product-view sessions that reached cart"
+      },
+      {
+        "id": "cart_rate",
+        "value": 0.19692287717475981,
+        "display": "19.7%",
+        "population": "77,020 product-view sessions"
+      },
+      {
+        "id": "checkout_sessions",
+        "value": 5416,
+        "display": "5,416",
+        "population": "cart sessions that reached checkout"
+      },
+      {
+        "id": "checkout_rate",
+        "value": 0.3570910529438913,
+        "display": "35.7%",
+        "population": "15,167 cart sessions"
+      },
+      {
+        "id": "checkout_purchase_rate",
+        "value": 0.523264,
+        "display": "52.3%",
+        "population": "5,416 strict checkout sessions"
+      },
+      {
+        "id": "strict_purchase_sessions",
+        "value": 2834,
+        "display": "2,834",
+        "population": "sessions that completed every strict funnel stage in order"
+      },
+      {
+        "id": "week_one_retention",
+        "value": 0.042862,
+        "display": "4.29%",
+        "population": "250,712 pseudonymous IDs observed early enough for a complete follow-up week"
+      },
+      {
+        "id": "transactions",
+        "value": 4452,
+        "display": "4,452",
+        "population": "unique nonempty transaction IDs"
+      },
+      {
+        "id": "transaction_revenue",
+        "value": 307707,
+        "display": "$307,707",
+        "population": "4,452 transactions in the bounded public sample"
+      },
+      {
+        "id": "experiment_days",
+        "value": 87,
+        "display": "about 87 days",
+        "population": "strict desktop checkout sessions under the stated experiment assumptions"
+      },
+      {
+        "id": "first_session_purchase_event_rate",
+        "value": 0.006814,
+        "display": "0.68%",
+        "population": "261,238 first observed sessions"
+      },
+      {
+        "id": "second_session_purchase_event_rate",
+        "value": 0.01899,
+        "display": "1.90%",
+        "population": "46,606 second observed sessions"
+      },
+      {
+        "id": "third_session_purchase_event_rate",
+        "value": 0.03232,
+        "display": "3.23%",
+        "population": "18,505 third observed sessions"
+      },
+      {
+        "id": "transaction_sessions",
+        "value": 4034,
+        "display": "4,034",
+        "population": "sessions containing the 4,452 unique nonempty transaction IDs"
+      },
+      {
+        "id": "multi_transaction_sessions",
+        "value": 235,
+        "display": "235",
+        "population": "sessions containing more than one transaction"
+      },
+      {
+        "id": "transactions_outside_strict_path",
+        "value": 1632,
+        "display": "1,632",
+        "population": "transactions that appeared outside the complete strict purchase path"
+      },
+      {
+        "id": "observed_average_order_value",
+        "value": 69.12,
+        "display": "$69.12",
+        "population": "4,452 transactions in the bounded public sample"
+      },
+      {
+        "id": "desktop_checkout_baseline",
+        "value": 0.515,
+        "display": "51.5%",
+        "population": "observed strict desktop checkout-to-purchase completion"
+      },
+      {
+        "id": "checkout_experiment_treatment_rate",
+        "value": 0.566,
+        "display": "about 56.6%",
+        "population": "implied rate for a 10% relative lift from the desktop checkout baseline"
+      },
+      {
+        "id": "checkout_experiment_required_sessions",
+        "value": 2938,
+        "display": "2,938",
+        "population": "eligible desktop checkout sessions required under the stated assumptions"
+      },
+      {
+        "id": "desktop_checkout_sessions_per_day",
+        "value": 33.8,
+        "display": "33.8 per day",
+        "population": "observed eligible desktop checkout sessions"
+      },
+      {
+        "id": "checkout_experiment_days_15pct_lift",
+        "value": 39,
+        "display": "about 39 days",
+        "population": "duration for a 15% relative lift under the same assumptions"
+      }
+    ],
+    "target": {
+      "definition": "A strict ordered session moves from product view to cart, checkout, and purchase within the same reconstructed session.",
+      "exclusions": "Sessions without both identifiers are excluded, and later stages count only after all required earlier stages."
+    },
+    "selectedModel": {
+      "name": "No predictive machine-learning model was used",
+      "reviewedThreshold": null,
+      "testPrAuc": null,
+      "testBrier": null
+    },
+    "modelExplanation": {
+      "kind": "non-predictive",
+      "reason": "The business questions were about defining the purchase journey, reconciling transactions and revenue, describing retention with complete follow-up, and deciding whether a proposed experiment could finish in useful time. BigQuery SQL, descriptive analysis, uncertainty estimates, and a two-sided sample-size calculation answered those questions directly.",
+      "dataLanguage": "The project uses event, session, transaction, funnel, cohort, and reporting tables. These organize records; they are not predictive models.",
+      "practicalUse": "The work supports an investigation priority and an experiment-feasibility decision within this bounded public sample.",
+      "prohibitedUses": "The descriptive results should not be used to predict an individual visitor, claim that a page caused a purchase, or represent the performance of a current store."
+    },
+    "tools": [
+      "BigQuery SQL",
+      "Python",
+      "event modeling",
+      "metric definition",
+      "revenue reconciliation",
+      "experiment planning"
+    ],
+    "limitation": "The historical, obfuscated sample identifies where to investigate; it does not show that a page design caused the loss or describe a current store.",
+    "urls": {
+      "overview": "https://website-react-fbd.vercel.app/#/data-science/product-analytics",
+      "fullAnalysis": "https://product-analytics-ga4.vercel.app/full-analysis",
+      "repository": "https://github.com/FollowingJCABIC/product-analytics-ga4",
+      "technicalMethods": "https://github.com/FollowingJCABIC/product-analytics-ga4/blob/main/docs/methodology.md"
+    }
+  },
+  "mental-health-treatment-analytics": {
+    "schemaVersion": 1,
+    "slug": "mental-health-treatment-analytics",
+    "title": "Mental Health Treatment Analytics",
+    "question": "How often did elevated psychological distress persist, what mental-health-related care appeared in the records, and how did persistent distress align with later daily functioning?",
+    "answer": "Elevated distress often persisted, selected prescription and office-visit records captured only part of the surrounding care, and persistent distress was associated with more later activity limitation.",
+    "conclusion": "Following people over time revealed substantial movement that a near-zero average change concealed. The findings describe population patterns and associations; they do not establish that treatment, insurance, or distress caused a later outcome.",
+    "openingFinding": {
+      "heading": "What the analysis found",
+      "finding": "Average psychological distress barely changed at the population level, but that average concealed substantial individual movement and persistent distress.",
+      "evidenceGroups": [
+        {
+          "label": "Baseline-to-follow-up",
+          "items": [
+            {
+              "label": "survey-weighted mean K6 change",
+              "value": "0.01 points",
+              "detail": "among 3,077 adults with valid repeated measurements."
+            },
+            {
+              "label": "baseline-elevated adults remained elevated at follow-up",
+              "value": "65.4%",
+              "detail": "among 748 adults above the project's K6 threshold at baseline."
+            },
+            {
+              "label": "baseline-elevated adults had selected care recorded",
+              "value": "45.4%",
+              "detail": "a classified psychiatric prescription fill, a condition-linked office visit, or both in the selected 2022 files."
+            }
+          ]
+        },
+        {
+          "label": "Later functioning",
+          "items": [
+            {
+              "label": "activity limitation with persistent elevated distress",
+              "value": "22.7%",
+              "detail": "among 466 adults with persistent elevated distress and a valid follow-up response."
+            },
+            {
+              "label": "activity limitation after moving below the threshold",
+              "value": "10.4%",
+              "detail": "among 281 adults whose distress fell below the threshold and who had a valid follow-up response."
+            }
+          ]
+        }
+      ],
+      "interpretation": "A near-zero population average did not mean that individuals were unchanged. Following the same people over time revealed persistence and movement that the average concealed.",
+      "decision": "The analysis supports population-level follow-up questions about persistence, recorded care, and functioning; it does not support an individual clinical decision or treatment recommendation.",
+      "limitation": "This is a survey-weighted observational comparison. K6 is a screening measure rather than a diagnosis; prescription fills do not prove medication use or adherence; selected records do not capture all care; and the comparison does not establish that distress or treatment caused later activity limitation.",
+      "cardFinding": "Near-zero average distress change concealed substantial individual movement, with elevated distress persisting for nearly two-thirds of the baseline-elevated group."
+    },
+    "data": {
+      "source": "AHRQ Medical Expenditure Panel Survey (MEPS), Panel 27 public-use files",
+      "period": "2022–2023",
+      "population": "8,292 Panel 27 participants, with a different eligible adult subset for each analysis",
+      "analyticalUnit": "One person for longitudinal and population comparisons after prescriptions, conditions, and visits were summarized for that person"
+    },
+    "keyFacts": [
+      {
+        "id": "panel_participants",
+        "value": 8292,
+        "display": "8,292",
+        "population": "all adults and children in MEPS Panel 27"
+      },
+      {
+        "id": "repeated_k6_adults",
+        "value": 3077,
+        "display": "3,077",
+        "population": "adults with valid K6 measurements at both time points and the matching positive survey weight"
+      },
+      {
+        "id": "baseline_elevated_k6",
+        "value": 0.2553031008430284,
+        "display": "25.5%",
+        "population": "3,077 adults with valid repeated K6 measurements"
+      },
+      {
+        "id": "persistent_elevated_k6",
+        "value": 0.6540547384978069,
+        "display": "65.4%",
+        "population": "748 adults whose baseline K6 score was 5 or higher"
+      },
+      {
+        "id": "treatment_among_elevated_k6",
+        "value": 0.4535185987313576,
+        "display": "45.4%",
+        "population": "748 adults whose baseline K6 score was 5 or higher"
+      },
+      {
+        "id": "activity_limit_persistent",
+        "value": 0.22687164502344226,
+        "display": "22.7%",
+        "population": "466 adults with persistent elevated K6 and a valid follow-up activity-limitation response"
+      },
+      {
+        "id": "activity_limit_nonpersistent",
+        "value": 0.10401966085054877,
+        "display": "10.4%",
+        "population": "281 adults whose K6 fell below 5 and who had a valid follow-up activity-limitation response"
+      },
+      {
+        "id": "mean_k6_change",
+        "value": 0.01458027307664122,
+        "display": "0.01 points",
+        "population": "3,077 adults with valid repeated K6 measurements"
+      },
+      {
+        "id": "observed_fill_continuation",
+        "value": 0.8030242805198522,
+        "display": "80.3%",
+        "population": "1,370 adults with at least one class-identified psychiatric fill in 2022"
+      },
+      {
+        "id": "delayed_care_elevated_k6",
+        "value": 0.12941443312066353,
+        "display": "12.9%",
+        "population": "748 adults with elevated baseline K6 and valid repeated K6"
+      },
+      {
+        "id": "persistence_logistic_pr_auc",
+        "value": 0.7648967074980122,
+        "display": "0.765 PR AUC",
+        "population": "225-person internal comparison split"
+      },
+      {
+        "id": "persistence_k6_rule_brier",
+        "value": 0.22355904989003805,
+        "display": "0.224 Brier score",
+        "population": "225-person internal comparison split"
+      }
+    ],
+    "target": {
+      "definition": "Round 4 K6 >= 5 among adults with Round 2 K6 >= 5",
+      "publicExplanation": "Whether an adult who began at or above the project's K6 threshold remained at or above it at follow-up",
+      "exclusions": "K6 is a screening measure, and the project threshold is not a psychiatric diagnosis."
+    },
+    "selectedModel": {
+      "name": "two-level baseline K6 rule",
+      "reviewedThreshold": 0.6644068810639194,
+      "testPrAuc": 0.6947660382344012,
+      "testBrier": 0.22355904989003805
+    },
+    "modelExplanation": {
+      "kind": "predictive",
+      "outcome": "Whether an adult whose Round 2 K6 score was at least 5 still had a K6 score of at least 5 at Round 4",
+      "predictionTime": "After the Round 2 and 2022 baseline information was available, before the Round 4 follow-up screening",
+      "observation": "One adult from the 748-person baseline-elevated K6 group",
+      "featureTypes": "Baseline screening scores, age and education, 2022 prescriptions and visits, spending and use, physical conditions, functioning, insurance, employment, access, and recorded treatment",
+      "families": [
+        {
+          "name": "Survey-weighted prevalence baseline",
+          "plainLanguage": "It gave every adult the same persistence probability observed in the development group.",
+          "reason": "It set the minimum no-personalization reference."
+        },
+        {
+          "name": "Two-level baseline K6 rule",
+          "plainLanguage": "It separated baseline K6 scores of 5–8 from scores of 9 or higher and assigned each group its development-group persistence rate.",
+          "reason": "It tested whether one transparent split in starting distress captured useful probability differences."
+        },
+        {
+          "name": "Regularized logistic regression",
+          "plainLanguage": "It combined the baseline measures into an additive score while shrinking unstable coefficients.",
+          "reason": "It tested whether broader baseline information improved ranking without relying on a highly flexible method."
+        },
+        {
+          "name": "Depth-3 constrained decision tree",
+          "plainLanguage": "It used a small number of if-then splits, with at least 40 development records in each final group.",
+          "reason": "It tested a limited nonlinear alternative while keeping the rules inspectable."
+        }
+      ],
+      "strongestRanking": "Regularized logistic regression ranked persistence outcomes best in the 225-person internal comparison, with precision-recall AUC 0.765.",
+      "bestProbabilities": "The two-level baseline K6 rule had the lowest Brier score, 0.224, so its estimated probabilities were closest to the observed outcomes in this one comparison.",
+      "thresholdExample": "The worked cutoff used the two-level baseline K6 rule at 0.664: about 76.9% of its alerts corresponded to persistent elevated distress, and it found about 46.6% of the persistent cases.",
+      "retainedReference": "The two-level baseline K6 rule was retained as the exploratory reference; it was not selected as a clinical tool.",
+      "selectionCriterion": "I prioritized probability error and simplicity after reviewing one internal 70/30 split. Ranking performance was not the only criterion because a health-related percentage must be understandable and reasonably calibrated, but the criterion was not protected by a separate validation set.",
+      "practicalUse": "No clinical or operational use has been demonstrated. The comparison is retrospective and needs confirmation in another MEPS panel.",
+      "prohibitedUses": "The output should never diagnose, prescribe, select medication, deny care, price insurance, rank people, display individual risk, or imply that changing one input would change the outcome."
+    },
+    "tools": [
+      "PostgreSQL",
+      "SQL",
+      "Python",
+      "survey-aware statistics",
+      "longitudinal analysis",
+      "responsible interpretation"
+    ],
+    "limitation": "MEPS is observational: screening scores are not diagnoses, recorded fills are not adherence, selected records do not capture every form of care, and no comparison establishes a treatment effect.",
+    "urls": {
+      "overview": "https://website-react-fbd.vercel.app/#/data-science/mental-health-treatment-analytics",
+      "fullAnalysis": "https://mental-health-treatment-analytics.vercel.app/full-analysis",
+      "repository": "https://github.com/FollowingJCABIC/mental-health-treatment-analytics",
+      "technicalMethods": "https://github.com/FollowingJCABIC/mental-health-treatment-analytics/blob/main/docs/methodology.md"
+    }
+  }
+}

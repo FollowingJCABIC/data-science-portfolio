@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" role="img" aria-labelledby="title desc">
+  <title id="title">Faith, Family, Civic Life, and Flourishing project mark</title>
+  <desc id="desc">Five distinct lines approach, cross, separate, and continue.</desc>
+  <rect width="220" height="150" fill="#f8f7f2"/>
+  <g fill="none" stroke-linecap="round" stroke-width="3">
+    <path d="M15 28 C54 28 60 90 99 90 S145 34 205 34" stroke="#29375f"/>
+    <path d="M15 51 C55 51 66 72 103 72 S151 119 205 119" stroke="#a55643"/>
+    <path d="M15 76 C54 76 69 44 110 44 S157 89 205 89" stroke="#9b7828"/>
+    <path d="M15 101 C58 101 70 59 115 59 S163 103 205 103" stroke="#7f91a3"/>
+    <path d="M15 126 C56 126 72 94 116 94 S161 52 205 52" stroke="#343a40"/>
+  </g>
+</svg>

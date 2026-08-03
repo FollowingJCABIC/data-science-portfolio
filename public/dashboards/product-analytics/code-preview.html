@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ordered session funnel SQL excerpt</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 100%; min-height: 100%; margin: 0; }
+      body {
+        display: grid;
+        place-items: center;
+        padding: 56px;
+        color: #e8edea;
+        background: #17211d;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      figure { width: min(960px, 100%); margin: 0; }
+      figcaption {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 22px;
+        color: #a8b2ad;
+        font: 700 15px/1.4 Inter, system-ui, sans-serif;
+      }
+      figcaption span:last-child { color: #79c9ad; }
+      pre {
+        margin: 0;
+        padding: 32px;
+        overflow: hidden;
+        border: 1px solid #55615b;
+        border-left: 5px solid #d6a62e;
+        background: #1e2924;
+        font-size: 20px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+      }
+      .keyword { color: #79c9ad; }
+      .string { color: #efb29f; }
+      .field { color: #f0d486; }
+    </style>
+  </head>
+  <body>
+    <figure>
+      <figcaption>
+        <span>fct_ordered_session_funnel</span>
+        <span>session grain</span>
+      </figcaption>
+      <pre><code><span class="keyword">JOIN</span> event_candidates <span class="keyword">AS</span> event
+  <span class="keyword">ON</span> cart.session_key = event.session_key
+  <span class="keyword">AND</span> event.event_name = <span class="string">'begin_checkout'</span>
+  <span class="keyword">AND</span> event.event_at &gt;= cart.<span class="field">carted_at</span>
+
+<span class="keyword">JOIN</span> event_candidates <span class="keyword">AS</span> event
+  <span class="keyword">ON</span> checkout.session_key = event.session_key
+  <span class="keyword">AND</span> event.event_name = <span class="string">'purchase'</span>
+  <span class="keyword">AND</span> event.event_at &gt;= checkout.<span class="field">checkout_started_at</span></code></pre>
+    </figure>
+  </body>
+</html>

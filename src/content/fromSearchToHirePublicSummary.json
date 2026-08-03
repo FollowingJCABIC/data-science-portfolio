@@ -1,0 +1,220 @@
+{
+  "projectSlug": "from-search-to-hire",
+  "title": "From Search to Hire",
+  "siteClassification": "Current quantitative research · Completed descriptive Release 1",
+  "developmentStatus": "release_1_complete_continuing_research",
+  "mainQuestion": "What does it actually look like to land a job?",
+  "answer": "The path was not one universal funnel. In verified adjacent-month records, 27.1% of respondents who began unemployed and 13.9% of those outside the labor force who wanted work were employed one month later. The 2018 supplement and occupation results also show that interviews, offers, and occupational change each need their own population and time window.",
+  "conclusion": "The familiar job-search checklist describes only the visible part of the process. Starting circumstances corresponded to meaningfully different short-term paths, and nearly half of mapped unemployment-to-employment transitions crossed broad occupational families. These are descriptive patterns, not proof that one search method caused a hire.",
+  "dataSources": [
+    {
+      "name": "Current Population Survey",
+      "owner": "U.S. Census Bureau and U.S. Bureau of Labor Statistics",
+      "period": "Every month from January 2018 through December 2024"
+    },
+    {
+      "name": "2018 Unemployment Insurance Nonfilers Supplement",
+      "owner": "U.S. Census Bureau and U.S. Bureau of Labor Statistics",
+      "period": "May and September 2018"
+    },
+    {
+      "name": "O*NET 30.3 Database",
+      "owner": "U.S. Department of Labor",
+      "period": "May 2026 production release"
+    },
+    {
+      "name": "Census occupation crosswalks",
+      "owner": "U.S. Census Bureau",
+      "period": "2010 and 2018 occupation classifications"
+    }
+  ],
+  "studyPeriod": "January 2018 through December 2024",
+  "analysisPopulations": [
+    {
+      "name": "Unemployed and looking for work",
+      "definition": "Working-age civilians classified by the CPS as unemployed and looking, reported separately from temporary layoff.",
+      "status": "implemented"
+    },
+    {
+      "name": "Outside the labor force and wants work",
+      "definition": "Working-age civilians outside the labor force who reported wanting a job.",
+      "status": "implemented"
+    },
+    {
+      "name": "2018 supplement job-search universe",
+      "definition": "Respondents eligible for the documented application and interview questions, with item response reported explicitly.",
+      "status": "implemented"
+    },
+    {
+      "name": "Unemployed-to-employed occupation transitions",
+      "definition": "Verified adjacent-month links with usable previous and new occupation mappings.",
+      "status": "implemented"
+    }
+  ],
+  "unitsOfAnalysis": [
+    {
+      "name": "Person-month",
+      "definition": "One person's survey record for one month."
+    },
+    {
+      "name": "Adjacent-month person-transition",
+      "definition": "Two verified records believed to represent the same person in consecutive months."
+    },
+    {
+      "name": "Supplement respondent",
+      "definition": "One person's May or September 2018 supplement record."
+    },
+    {
+      "name": "Occupation transition",
+      "definition": "One verified unemployed-to-employed transition with previous and following-month occupation information."
+    }
+  ],
+  "verifiedKeyFacts": [
+    {
+      "id": "source_files_acquired",
+      "statement": "88 official files are present locally with SHA-256 checksums.",
+      "kind": "pipeline_fact"
+    },
+    {
+      "id": "monthly_cps_complete",
+      "statement": "84 consecutive monthly CPS files produced 9,063,127 interviewed person-month records.",
+      "kind": "pipeline_fact"
+    },
+    {
+      "id": "matching_complete",
+      "statement": "All 83 consecutive month pairs were matched; 4,957,473 of 5,406,541 eligible links met the strict verified rule.",
+      "kind": "validation_fact"
+    },
+    {
+      "id": "supplement_frequencies_reproduced",
+      "statement": "The published 2018 application and interview item frequencies were reproduced exactly before estimates were calculated.",
+      "kind": "validation_fact"
+    },
+    {
+      "id": "benchmarks_passed",
+      "statement": "Two April 2020 labor-force estimates reproduced the official not-seasonally-adjusted BLS rates within tolerance.",
+      "kind": "validation_fact"
+    }
+  ],
+  "findings": [
+    {
+      "id": "unemployed_to_employed_next_month",
+      "title": "About one in four unemployed respondents were employed one month later",
+      "question": "Among verified respondents who began unemployed, what appeared in their record one month later?",
+      "displayValue": "27.1%",
+      "numericValue": 0.27126681116563367,
+      "unit": "weighted proportion",
+      "unweightedN": 125867,
+      "weightedPopulation": null,
+      "populationDefinition": "Verified adjacent-month links for respondents classified as unemployed in the first month.",
+      "period": "January 2018 through December 2024",
+      "estimateMethod": "Weighted descriptive proportion using the relevant CPS person weight.",
+      "uncertainty": "Approximate 95% CI 26.8%-27.4%.",
+      "interpretation": "Employment entry was one possible next-month outcome; remaining respondents were still unemployed or outside the labor force.",
+      "limitation": "The first-month CPS weight is not a dedicated longitudinal weight, and the same person can contribute more than one transition.",
+      "sourceTable": "reports/search-transition-estimates.json",
+      "pipelineVersion": "0.3.0"
+    },
+    {
+      "id": "wants_work_to_employed_next_month",
+      "title": "Starting outside the labor force corresponded to a different path",
+      "question": "Among verified respondents outside the labor force who wanted work, how many were employed one month later?",
+      "displayValue": "13.9%",
+      "numericValue": 0.13880673823612652,
+      "unit": "weighted proportion",
+      "unweightedN": 87991,
+      "weightedPopulation": null,
+      "populationDefinition": "Verified adjacent-month links for respondents outside the labor force who reported wanting a job in the first month.",
+      "period": "January 2018 through December 2024",
+      "estimateMethod": "Weighted descriptive proportion using the relevant CPS person weight.",
+      "uncertainty": "Approximate 95% CI 13.6%-14.1%.",
+      "interpretation": "The following-month employment share was lower than for respondents who began officially unemployed.",
+      "limitation": "The comparison does not adjust for health, caregiving, local labor markets, or other differences between the starting populations.",
+      "sourceTable": "reports/search-transition-estimates.json",
+      "pipelineVersion": "0.3.0"
+    },
+    {
+      "id": "applicants_reporting_interview",
+      "title": "Most applicants with valid responses reported at least one interview",
+      "question": "Among supplement respondents who reported applying for jobs in the last two months, how many reported an interview?",
+      "displayValue": "64.1%",
+      "numericValue": 0.6405413427749602,
+      "unit": "weighted proportion",
+      "unweightedN": 3524,
+      "weightedPopulation": null,
+      "populationDefinition": "2018 supplement respondents in the applicant universe with valid application and interview responses.",
+      "period": "May and September 2018 supplement",
+      "estimateMethod": "Weighted descriptive proportion using the relevant CPS person weight.",
+      "uncertainty": "Approximate 95% CI 62.2%-65.9%.",
+      "interpretation": "An interview was common among this valid-response applicant group, but the public categories do not permit an exact application-to-interview conversion rate.",
+      "limitation": "Applications and interviews are wide count categories, and the result excludes item nonresponse.",
+      "sourceTable": "reports/application-interview-estimates.json",
+      "pipelineVersion": "0.3.0"
+    },
+    {
+      "id": "different_occupation_family",
+      "title": "Nearly half of mapped employment entries crossed occupational families",
+      "question": "When verified unemployed respondents became employed, how often did the occupation move to a different broad family?",
+      "displayValue": "48.8%",
+      "numericValue": 0.48775998675842475,
+      "unit": "weighted proportion",
+      "unweightedN": 32257,
+      "weightedPopulation": null,
+      "populationDefinition": "Verified unemployed-to-employed transitions with usable previous and following-month occupation mappings.",
+      "period": "January 2018 through December 2024",
+      "estimateMethod": "Weighted descriptive proportion using the relevant CPS person weight.",
+      "uncertainty": "Approximate 95% CI 48.1%-49.4%.",
+      "interpretation": "A large share of observed employment entries were not simple returns to the same occupation or broad occupational family.",
+      "limitation": "The data do not show whether the move was voluntary, better paid, stable, or desirable.",
+      "sourceTable": "reports/occupation-transition-estimates.json",
+      "pipelineVersion": "0.3.0"
+    },
+    {
+      "id": "resumes_and_applications_search_method",
+      "title": "Applications were only one part of reported search activity",
+      "question": "How often did unemployed respondents who were looking for work report sending resumes or completing applications?",
+      "displayValue": "54.0%",
+      "numericValue": 0.5402914170633005,
+      "unit": "weighted proportion",
+      "unweightedN": 145914,
+      "weightedPopulation": null,
+      "populationDefinition": "Monthly records for working-age civilian respondents classified as unemployed and looking for work.",
+      "period": "January 2018 through December 2024",
+      "estimateMethod": "Weighted descriptive proportion using the relevant CPS person weight.",
+      "uncertainty": "Approximate 95% CI 53.7%-54.3%.",
+      "interpretation": "Respondents also reported employer contact, friends and relatives, advertisements, agencies, and other methods.",
+      "limitation": "The CPS does not identify LinkedIn, Indeed, or any specific online platform, and respondents can report several methods.",
+      "sourceTable": "reports/search-population-estimates.json",
+      "pipelineVersion": "0.3.0"
+    }
+  ],
+  "statisticalMethods": [
+    "Weighted descriptive estimates",
+    "Approximate Kish effective-sample-size confidence intervals",
+    "Adjacent-month record linkage with demographic consistency checks",
+    "Transition tables",
+    "Census occupation crosswalks",
+    "O*NET importance-profile cosine similarity with threshold sensitivity"
+  ],
+  "predictiveModel": {
+    "used": false,
+    "explanation": "No predictive machine-learning model is used. The release questions are better answered through transparent cohort definitions, record linkage, weighted description, transition tables, and occupation comparison. The results must not be used to score a jobseeker or automatically decide who is likely to be hired."
+  },
+  "mainLimitation": "The CPS final person weight is cross-sectional rather than a dedicated longitudinal weight, respondents can appear in several month pairs, and the data do not contain complete resumes, every application, every employer decision, or the reason a person was hired.",
+  "publicUrls": {
+    "repository": null,
+    "fullAnalysis": "https://website-react-fbd.vercel.app/personal-projects/from-search-to-hire",
+    "projectWalkthrough": null
+  },
+  "status": {
+    "research_question_defined": "complete",
+    "data_sources_identified": "complete",
+    "source_audit": "release_1_sources_acquired_and_audited",
+    "monthly_harmonization": "84_months_complete",
+    "longitudinal_matching": "83_adjacent_month_pairs_validated",
+    "findings": "verified_descriptive_findings_published",
+    "full_analysis": "public_release_available"
+  },
+  "generatedAt": "2026-07-29T05:44:27+00:00",
+  "pipelineVersion": "0.3.0"
+}
