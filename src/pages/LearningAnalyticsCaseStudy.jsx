@@ -169,7 +169,9 @@ export default function LearningAnalyticsCaseStudy() {
         aria-labelledby="learning-question-title"
       >
         <div>
-          <p className="portfolio-eyebrow">A narrower question</p>
+          <p className="portfolio-eyebrow">
+            Prediction target · What the model predicts
+          </p>
           <h2 id="learning-question-title">{summary.question}</h2>
         </div>
         <div>
@@ -204,7 +206,9 @@ export default function LearningAnalyticsCaseStudy() {
           </figcaption>
         </figure>
         <div>
-          <p className="portfolio-eyebrow">The threshold tradeoff</p>
+          <p className="portfolio-eyebrow">
+            Threshold choice · Review workload
+          </p>
           <h2 id="learning-threshold-title">
             Better coverage would also send more students for review.
           </h2>
@@ -232,7 +236,9 @@ export default function LearningAnalyticsCaseStudy() {
       >
         <div className="project-overview-split">
           <div>
-            <p className="portfolio-eyebrow">Course histories differ</p>
+            <p className="portfolio-eyebrow">
+              Data context · Differences across courses
+            </p>
             <h2 id="learning-course-history-title">
               One alert rule would not fit every presentation.
             </h2>
@@ -250,7 +256,9 @@ export default function LearningAnalyticsCaseStudy() {
             </p>
           </div>
           <div>
-            <p className="portfolio-eyebrow">Keeping the clock honest</p>
+            <p className="portfolio-eyebrow">
+              Model training and validation · Time-aware split
+            </p>
             <h3>Later outcomes were excluded from earlier weekly records.</h3>
             <p>
               PostgreSQL rebuilt each course attempt week by week. Python trained on
@@ -271,7 +279,7 @@ export default function LearningAnalyticsCaseStudy() {
       <ModelExplanation
         summary={summary}
         sectionId="learning-model"
-        eyebrow="How I evaluated the assessment forecast"
+        eyebrow="Model comparison and selection"
         title="The strongest ranking model and the retained reference served different purposes."
         intro={
           <>
@@ -293,7 +301,9 @@ export default function LearningAnalyticsCaseStudy() {
         aria-labelledby="learning-review-title"
       >
         <div>
-          <p className="portfolio-eyebrow">Where human review still matters</p>
+          <p className="portfolio-eyebrow">
+            Responsible use · Limitations and human review
+          </p>
           <h2 id="learning-review-title">
             An alert can organize attention; it does not explain a student.
           </h2>
@@ -317,7 +327,9 @@ export default function LearningAnalyticsCaseStudy() {
 
       <section className="project-overview-skills" aria-labelledby="learning-skills">
         <div>
-          <p className="portfolio-eyebrow">Supporting work</p>
+          <p className="portfolio-eyebrow">
+            Implementation · Reproducibility and tools
+          </p>
           <h2 id="learning-skills">Weekly SQL records, Python evaluation, and reproducible checks</h2>
         </div>
         <ul>
